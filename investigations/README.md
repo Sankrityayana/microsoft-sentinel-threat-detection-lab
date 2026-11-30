@@ -67,7 +67,8 @@ The Defender case was verified Closed on 2026-11-26. The alert details page conf
 - Controlled activity: documented PowerShell local Administrators enumeration test
 - Observed matching events: 2 (EventRecordIds 46443 and 46444; PowerShell caller; Administrators target)
 - Public host alias: SOC-WIN-01; original host and machine-account identifiers are generalised
-- Evidence limitation: Event ID 4799 does not contain the exact command line or returned member list; direct command-to-event correlation requires separate process/script evidence
+- Correlation: Event ID 4104 EventRecordId 1664 contains the exact documented test script block at 11:54:48.031 UTC, 219 ms and 222 ms before Event ID 4799 EventRecordIds 46443 and 46444
+- Evidence limitation: Event ID 4104 does not contain the returned group-member list; retain the test-output capture separately
 - Classification: Informational, expected activity
 - Determination: Security testing
 - Status: Closed
