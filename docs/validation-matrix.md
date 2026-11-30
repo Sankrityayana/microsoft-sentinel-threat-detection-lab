@@ -35,7 +35,7 @@ The initial aggregate query returned 966 events, and a later execution returned 
 
 | Detection | Controlled test | Recorded outcome | Current incident |
 |---|---|---|---|
-| DET-01 — Multiple Failed Logons | Seven failed logons using an intentionally incorrect password | Detection generated an alert and incident; controlled activity investigated | CASE-14 — Resolved |
+| DET-01 — Multiple Failed Logons | Historical Sentinel alert activity records seven failed Event ID 4625 logons during controlled testing | Incident 136680 and alert history verified; detection condition and analyst notes corroborate the historical test. Original seven raw events are not currently retrievable | CASE-14 — Closed; alert Resolved |
 | DET-02 — Suspicious PowerShell Activity | Benign Base64 decoding script using `FromBase64String` | Event ID 4104 confirmed; detection generated an incident; closing note submitted and case closure verified on 2026-11-26 | CASE-28 — Closed |
 | DET-03 — Suspicious Local Group Enumeration | `Get-LocalGroupMember -Group "Administrators"` | Two matching Event ID 4799 records examined; detection generated an incident | CASE-29 — Closed |
 
@@ -45,7 +45,7 @@ These are controlled positive tests. They do not establish detection coverage fo
 
 | Case | Analyst assessment | Recorded workflow status | Metadata caveat |
 |---|---|---|---|
-| CASE-14 | Informational, expected activity; Security testing | Resolved | Recorded in the investigation report |
+| CASE-14 | Informational, expected activity; Security testing | Case Closed; alert Resolved (verified in Defender case and alert views) | Historical alert activity records seven failed logons on win-soc-lab-01. Original raw events are unavailable in current Log Analytics/Related events; seven-event count is analyst-note evidence, not independently retrievable raw telemetry |
 | CASE-28 | Alert Classification: Informational, expected activity; Determination recorded in alert activity history: Security testing; analyst closing note submitted | Closed (verified in Defender Cases list on 2026-11-26) | Case-level summary Classification and Determination columns remained Unknown in the list; alert-level metadata is distinct |
 | CASE-29 | Informational, expected activity; Security testing | Closed | Recorded in the investigation report |
 
@@ -53,7 +53,7 @@ Classification, determination and workflow status are separate incident attribut
 
 ## 5. Screenshot Evidence
 
-The screenshot inventory contains 21 planned evidence items. Five screenshots are committed: the analytics-rules overview, two CASE-14 screenshots, and two CASE-28 screenshots (the PowerShell ScriptBlock marker and case alert list). Sixteen planned captures remain pending.
+The screenshot checklist is a capture plan and must not be treated as a complete live inventory without checking the repository tree. CASE-14 has historical incident/alert activity evidence in Microsoft Defender; its original seven raw Event ID 4625 records are currently unavailable. Approved genericised screenshots are acceptable when they preserve technical meaning.
 
 | Evidence group | Planned items | Status |
 |---|---:|---|
@@ -61,7 +61,7 @@ The screenshot inventory contains 21 planned evidence items. Five screenshots ar
 | KQL query results | 8 | Pending capture and security review |
 | Detection configuration | 3 | Pending capture and security review |
 | Incident investigations | 4 | Pending capture and security review |
-| **Total** | **21** | **5 committed; remaining captures pending** |
+| **Total** | **21** | **Capture status must be reconciled against the current repository tree** |
 
 See [Screenshot Evidence Collection](../evidence/screenshots/README.md) for filenames and capture requirements.
 
@@ -76,4 +76,4 @@ KQL-08's selected task-level investigation is documented. Its remaining process-
 
 ---
 
-**Status:** Implementation, controlled testing, CASE-28 closure, live AMA/DCR/analytics-rule checks and fresh ingestion validation were confirmed on 2026-11-26. Five screenshots are committed; the remaining screenshot evidence is pending. Repository secret/history assurance remains limited.
+**Status:** Implementation, controlled testing, CASE-28 closure, live AMA/DCR/analytics-rule checks and fresh ingestion validation were confirmed on 2026-11-26. Screenshot counts and pending items must be reconciled against the current repository tree before publication. Repository secret/history assurance remains limited.
