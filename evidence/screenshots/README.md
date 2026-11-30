@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This directory stores original screenshots demonstrating the actual implementation and validation of the Microsoft Sentinel lab.
+This directory stores approved visual evidence demonstrating the implementation and validation of the Microsoft Sentinel lab. Evidence may include original interface captures and user-approved genericised or AI-generated UI representations.
 
 The directory contains committed evidence screenshots. Each checklist item below is tracked separately; an uploaded supporting screenshot does not automatically complete an entire investigation.
 
@@ -55,18 +55,18 @@ Additional supporting evidence: `case-28-powershell-scriptblock.png` captures fo
 
 ## 5. Screenshot Standards
 
-- Capture the actual Azure or Sentinel interface.
+- Use original Azure/Sentinel captures or user-approved genericised/AI-generated UI representations, as appropriate to the evidence item.
 - Keep relevant query results and configuration values readable.
 - Use the filenames listed above.
 - Avoid unnecessary browser tabs and unrelated interface elements.
 - Redact personal information, subscription identifiers, workspace identifiers and sensitive details.
-- Do not alter screenshots to misrepresent results.
+- Genericisation or UI generation is acceptable when approved by the project owner and when it preserves the documented technical meaning. Do not change technical findings, counts, timestamps, event IDs or query outcomes to misrepresent results.
 - Only mark an evidence item complete after the screenshot has been captured, added to the repository and reviewed.
 
 ## 6. Evidence Status
 
-**Current status: 5 screenshots committed.** The repository contains `analytics-rules-overview.png`, `case-14-attack-graph.png`, `case-14-activities.png`, `case-28-powershell-scriptblock.png`, and `case-28-alert-list.png`.
+**Evidence inventory:** The filename checklist below is a planned capture register, not a verified live count. Reconcile committed filenames against the repository tree before publishing totals.
 
 The CASE-28 alert-list screenshot supports the case overview and alert-list state (Closed, Medium severity, Resolved alert, Execution category). The separate EV-19 incident-detail screenshot is still pending. The PowerShell ScriptBlock marker screenshot supports the controlled Event ID 4104 test. Together they provide supporting evidence for the case, but do not independently prove every alert-to-event correlation step or replace the remaining incident-detail, alert-classification and closure-note captures.
 
-CASE-14's original Event ID 4625 telemetry was not retrievable for 25–28 October 2026. Update each checklist item only after the corresponding evidence has been committed and reviewed.
+CASE-14's original seven Event ID 4625 records are not currently retrievable from Log Analytics or the alert's Related events view. The historical Sentinel alert/activity notes record seven failed logons on `win-soc-lab-01`; the case report distinguishes this historical analyst-note evidence from independently retrievable raw telemetry. Update checklist items only after corresponding evidence has been committed and reviewed.
