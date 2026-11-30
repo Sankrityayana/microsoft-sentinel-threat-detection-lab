@@ -93,7 +93,7 @@ The documented controlled test procedure was:
 Get-LocalGroupMember -Group "Administrators"
 ```
 
-Event ID 4799 confirms PowerShell-associated enumeration of Administrators. It does not contain the exact command line or the returned group-member list. Those details must be supported by the separate test-output evidence or correlated process/script telemetry; do not infer them from Event ID 4799 alone.
+PowerShell Operational Event ID 4104, EventRecordId 1664, was retrieved at 2026-11-24 11:54:48.031 UTC. Its ScriptBlockText contains the exact documented test markers and `Get-LocalGroupMember -Group "Administrators"` pipeline. It precedes Event ID 4799 EventRecordIds 46443 and 46444 by 219 ms and 222 ms respectively. This provides strong timestamped corroboration of the controlled test. Event ID 4104 records the script block, not the returned group-member output; retain the test-output artifact separately.
 
 ## 7. Investigation Use Cases
 
@@ -118,9 +118,9 @@ Event ID 4799 confirms PowerShell-associated enumeration of Administrators. It d
 
 **Observed output:** Three process-and-group combinations.
 
-**CASE-29 event-level verification:** EventRecordIds 46443 and 46444 were returned in the supplied Azure query output and show PowerShell as caller and Administrators as target group.
+**CASE-29 event-level verification:** EventRecordIds 46443 and 46444 were returned in the supplied Azure query output and show PowerShell as caller and Administrators as target group. Event ID 4104 EventRecordId 1664 contains the exact documented test script block and precedes those 4799 records by 219 ms and 222 ms.
 
-**Interpretation:** The query identified recurring Azure Guest Agent enumeration and PowerShell-associated local Administrators enumeration. The exact command-to-event linkage remains subject to separate process/script evidence.
+**Interpretation:** The query identified recurring Azure Guest Agent enumeration and PowerShell-associated local Administrators enumeration. Correlated Event ID 4104 script-block evidence strongly supports attribution of the two CASE-29 records to the controlled test. The returned member list remains separately evidenced.
 
 ---
 
