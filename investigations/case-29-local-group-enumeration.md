@@ -1,4 +1,3 @@
-
 # CASE-29 — Suspicious Local Group Enumeration Investigation
 
 ## 1. Incident Overview
@@ -10,11 +9,13 @@
 | Detection | DET-03 — Suspicious Local Group Enumeration |
 | Alert ID | Omitted from public record |
 | Severity | Medium |
-| Affected computer | `windows-lab-vm` |
+| Affected computer (public alias) | `SOC-WIN-01` |
 | Windows Event ID | 4799 |
 | Classification | Informational, expected activity |
 | Determination | Security testing |
 | Final status | Closed |
+
+The public alias `SOC-WIN-01` represents the lab Windows host. Original host and machine-account identifiers are intentionally generalised for confidentiality. Event IDs, EventRecordIds, timestamps and technical results are retained unchanged.
 
 ## 2. Detection Context
 
@@ -26,7 +27,7 @@ The detection identifies PowerShell-based enumeration of selected privileged loc
 
 ## 3. Controlled Test Activity
 
-The following PowerShell command was executed on the Windows Server VM:
+The project test documentation and committed PowerShell test evidence describe the following command:
 
 ```powershell
 Write-Output "SOC_LAB_GROUP_ENUM_TEST_START"
@@ -37,41 +38,47 @@ Get-LocalGroupMember -Group "Administrators" |
 Write-Output "SOC_LAB_GROUP_ENUM_TEST_END"
 ```
 
-Observed output:
+The recorded test output identifies a local lab-user account. The exact returned member name is generalised in this public report.
 
-`windows-lab-vm\lab-user User Local`
-
-The purpose was to verify that local group enumeration generated the expected Windows Security telemetry.
+**Evidence attribution limitation:** The Event ID 4799 records below confirm PowerShell-associated enumeration of the Administrators group. Event ID 4799 does not contain the PowerShell command line or the returned group-member list. Therefore, the event records alone do not prove the exact command text or output. The command and output are documented as separate controlled-test evidence; direct process-command-line corroboration is pending.
 
 ## 4. Event Evidence
 
-Two Event ID 4799 records were identified.
+Two Event ID 4799 records were identified in the supplied Log Analytics query output.
 
 | Field | Observed value |
 |---|---|
 | Event ID | 4799 |
-| Computer | `windows-lab-vm` |
-| Associated account | `LAB\windows-lab-vm$` |
+| Public computer alias | `SOC-WIN-01` |
+| Account type | Local machine account (publicly generalised) |
 | Caller process | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` |
 | Target group | Administrators |
 | EventRecordIds | 46443, 46444 |
-| Matching events | 2 |
+| Matching records examined for CASE-29 | 2 |
+| Event timestamps (UTC) | 2026-11-24 11:54:48.250; 2026-11-24 11:54:48.253 |
+
+The supplied Azure results show both events on the same host, associated with the machine account, with PowerShell as the caller and Administrators as the target group. The original hostname and account name are withheld from this public report in accordance with the project's confidentiality/generalisation policy.
+
+A separate 90-day query returned seven other Event ID 4799 records associated with the Azure Guest Agent process `WaAppAgent.exe`. Those records included both Administrators and Remote Desktop Users enumeration and are not the two PowerShell records used for CASE-29. They must not be conflated with this case.
 
 ## 5. Investigation
 
-The underlying SecurityEvent records were examined to identify the caller process, target group, account and event identifiers.
+The two CASE-29 event records were examined for caller process, target group, account context and event identifiers.
 
-Both events recorded PowerShell enumeration of the local Administrators group.
+Both records show PowerShell-associated enumeration of the local Administrators group. This is consistent with the documented controlled test procedure.
 
-The activity was correlated with the controlled `Get-LocalGroupMember` test performed on the VM.
+The supplied event details do not include the exact process command line or returned group members. A matching Event ID 4688 process-creation record, PowerShell operational/script evidence, or a readable approved test-output capture would strengthen direct command-to-event correlation.
 
 ## 6. Findings
 
-- Two matching Event ID 4799 records were observed.
-- Both events were associated with the PowerShell executable.
-- Both targeted the local Administrators group.
-- The events corresponded to the controlled enumeration test.
-- The incident was classified as expected security testing.
+- Two Event ID 4799 records were examined for CASE-29.
+- EventRecordIds 46443 and 46444 are present in the supplied Azure query results.
+- Both records identify PowerShell as the caller process.
+- Both records identify Administrators as the target group.
+- The public host alias is `SOC-WIN-01`; identifying host and machine-account strings are generalised.
+- The documented controlled test procedure uses `Get-LocalGroupMember -Group "Administrators"`.
+- The exact command-to-event linkage and returned member list are not independently established by Event ID 4799 alone.
+- Separate Azure Guest Agent Event ID 4799 records are excluded from CASE-29 evidence.
 - No evidence of unauthorized group modification or account compromise was identified in the investigated activity.
 
 ## 7. Classification and Determination
@@ -84,29 +91,22 @@ The activity was correlated with the controlled `Get-LocalGroupMember` test perf
 
 ## 8. Analyst Investigation Comment
 
-The following investigation note was recorded:
-
-> Investigated Windows Security Event ID 4799 on windows-lab-vm. Two events recorded powershell.exe enumerating the local Administrators group. This activity was intentionally generated using Get-LocalGroupMember -Group "Administrators" as part of controlled SOC lab testing. The command returned windows-lab-vm\lab-user. No evidence of unauthorized group modification or account compromise was identified. Classified as expected security testing activity.
+The historical investigation records the activity as intentional local Administrators group enumeration for controlled SOC lab testing. The current public report preserves the technical event identifiers and findings while generalising identifying host/account values. The raw Event ID 4799 records establish PowerShell as the caller and Administrators as the target; exact command text and output are treated as separately documented test evidence unless further process-command-line evidence is recovered.
 
 ## 9. Investigation Conclusion
 
-The detection successfully identified the controlled local group enumeration activity and generated a Sentinel incident.
+The detection identified two PowerShell-associated Event ID 4799 records targeting the local Administrators group. These records are consistent with the documented controlled enumeration test. The alert was classified as expected security testing and the case workflow status is recorded as Closed.
 
-The underlying events were examined and correlated with the PowerShell test.
-
-The incident was classified as expected security testing and its current Sentinel workflow status was recorded as Closed.
-
-This investigation demonstrates the workflow from Windows event generation through analytics detection, alert investigation, classification and closure.
+The event records do not independently expose the exact PowerShell command or returned group-member list. This evidence boundary is retained explicitly rather than overstating the event data.
 
 ## 10. Evidence to Attach
 
-Add redacted screenshots of:
-
 1. Sentinel incident overview.
 2. Alert details and MITRE ATT&CK mapping.
-3. Underlying Event ID 4799 query results.
-4. Controlled PowerShell command output.
+3. Event ID 4799 query results showing EventRecordIds 46443 and 46444.
+4. Controlled PowerShell command and output capture.
 5. Incident classification and closed status.
+6. If available, Event ID 4688 or PowerShell operational evidence that directly correlates the command to the event timestamps.
 
 ---
 
