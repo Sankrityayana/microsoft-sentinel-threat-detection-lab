@@ -6,7 +6,7 @@
 
 The repository contains the project overview, architecture, environment, deployment, ingestion, detection engineering, investigation methodology, limitations, validation matrix, eight KQL query documents, three detection documents and three case reports.
 
-The recorded implementation and controlled tests are documented. KQL-08 now includes a selected event-level review of nine scheduled-task groups. Five screenshots are committed: the analytics-rules overview, two CASE-14 screenshots, and two CASE-28 screenshots (PowerShell ScriptBlock test and alert list). Further planned screenshots remain pending.
+The recorded implementation and controlled tests are documented. KQL-08 includes a selected event-level review of nine scheduled-task groups. CASE-14's incident and alert history were rechecked in Microsoft Defender: incident 136680 is Closed, its alert is Resolved, and the historical analyst notes record seven failed Event ID 4625 logons on win-soc-lab-01. The original seven raw events are not currently retrievable in Log Analytics or the alert's Related events view; the report now labels this as a historical-note-supported result with a raw-telemetry availability limitation. Screenshot checklist counts require reconciliation against the current repository tree.
 
 ## Work Completed During This Review
 
@@ -49,12 +49,12 @@ The screenshot inventory was reviewed after the CASE-28 alert-list and PowerShel
 
 **Detection engineering:** Three scheduled analytics rules and controlled positive tests documented.
 
-**Incident investigation:** Three controlled cases documented; all three cases were verified Closed in the live Defender Cases list on 2026-11-26. CASE-28 has a submitted closing note.
+**Incident investigation:** Three controlled cases documented. CASE-14 incident 136680 is Closed and its alert is Resolved; the seven-event claim is corroborated by historical analyst notes, but original raw telemetry is currently unavailable. CASE-28 has a submitted closing note.
 
 **Targeted public-repository exposure review:** Performed; no known subscription ID or common credential marker was found in the searched content. Not a guarantee that no secret exists, and Git history was not audited.
 
 **Live Azure verification:** Performed on 2026-11-26: AMA health/version, DCR source/XPath/destination, VM association count, all three enabled analytics rules and fresh SecurityEvent ingestion were checked in the portal.
 
-**Screenshot evidence:** Five screenshots are committed; remaining planned captures are pending.
+**Screenshot evidence:** Approved genericised screenshots are accepted when they preserve technical meaning. Reconcile the screenshot checklist against the current repository tree before stating committed/pending totals.
 
 The project can be presented as a documented, controlled single-host Sentinel lab with live configuration and ingestion checks performed on 2026-11-26. It should not be described as production-ready, fully screenshot-evidenced, or subject to a complete forensic/secret audit.
