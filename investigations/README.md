@@ -64,8 +64,10 @@ The Defender case was verified Closed on 2026-11-26. The alert details page conf
 ### CASE-29 — Suspicious Local Group Enumeration
 
 - Windows Event ID: 4799
-- Controlled activity: PowerShell enumeration of the local Administrators group
-- Observed matching events: 2
+- Controlled activity: documented PowerShell local Administrators enumeration test
+- Observed matching events: 2 (EventRecordIds 46443 and 46444; PowerShell caller; Administrators target)
+- Public host alias: SOC-WIN-01; original host and machine-account identifiers are generalised
+- Evidence limitation: Event ID 4799 does not contain the exact command line or returned member list; direct command-to-event correlation requires separate process/script evidence
 - Classification: Informational, expected activity
 - Determination: Security testing
 - Status: Closed
