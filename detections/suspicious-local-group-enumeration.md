@@ -19,9 +19,7 @@
 
 Detect PowerShell-based enumeration of selected privileged local groups.
 
-Attackers may enumerate local group membership to identify privileged accounts and understand the security configuration of a compromised system.
-
-This detection focuses on Event ID 4799 and selected privileged local groups.
+Attackers may enumerate local group membership to identify privileged accounts and understand the security configuration of a compromised system. This detection focuses on Event ID 4799 and selected privileged local groups.
 
 ## 3. Detection Logic
 
@@ -76,7 +74,7 @@ SecurityEvent
 
 ## 6. Controlled Testing
 
-The following PowerShell command was executed on the Windows Server lab VM:
+The documented controlled test procedure uses:
 
 ```powershell
 Write-Output "SOC_LAB_GROUP_ENUM_TEST_START"
@@ -87,19 +85,25 @@ Get-LocalGroupMember -Group "Administrators" |
 Write-Output "SOC_LAB_GROUP_ENUM_TEST_END"
 ```
 
-Observed output identified the local `lab-user` account.
+The project includes a PowerShell test-output screenshot and an Event ID 4799 result screenshot. The test output records a local lab-user member; the public documentation generalises the identifying name.
 
-The test generated Windows Security Event ID 4799 records.
-
-### Observed event details
+### Observed event details for CASE-29
 
 | Field | Observed value |
 |---|---|
 | Event ID | 4799 |
-| Computer | Windows Server lab VM |
+| Public computer alias | SOC-WIN-01 |
 | Caller process | PowerShell |
 | Target group | Administrators |
-| Matching events | 2 |
+| EventRecordIds | 46443, 46444 |
+| Matching records examined for CASE-29 | 2 |
+| Timestamps (UTC) | 2026-11-24 11:54:48.250 and 11:54:48.253 |
+
+The underlying supplied Azure query output identifies PowerShell as the caller and Administrators as the target group. The original host and machine-account identifiers are generalised in public documentation.
+
+**Evidence boundary:** Event ID 4799 confirms group enumeration and caller process, but does not include the exact PowerShell command line or returned group-member list. The command and output are separately documented test evidence. Direct process-command-line correlation is pending unless corroborated by Event ID 4688 or PowerShell operational evidence.
+
+A separate query returned seven Event ID 4799 records associated with Azure Guest Agent `WaAppAgent.exe`; these are environmental management activity and are not counted as the two CASE-29 PowerShell records.
 
 ## 7. Alert and Incident Investigation
 
@@ -112,25 +116,23 @@ The test generated Windows Security Event ID 4799 records.
 | Determination | Security testing |
 | Current incident workflow status | Closed |
 
-Two related events were examined. Both recorded PowerShell enumeration of the local Administrators group.
-
-The activity was correlated with the controlled `Get-LocalGroupMember` test.
+Two related PowerShell-associated Event ID 4799 records targeting Administrators were examined. The activity is consistent with the documented controlled test. The exact command-to-event relationship is not claimed solely on the basis of Event ID 4799.
 
 ## 8. Investigation Conclusion
 
-The detection successfully identified the controlled local group enumeration activity and generated a Sentinel incident.
+The detection identified two PowerShell-associated Event ID 4799 records targeting the local Administrators group during the documented lab investigation. The incident was investigated, classified as expected security testing and closed.
 
-The incident was investigated, classified as expected security testing and closed.
-
-No evidence of unauthorized group modification or account compromise was identified in the investigated activity.
+The detection demonstrates visibility into local group enumeration, not membership modification or proof of malicious activity.
 
 ## 9. False Positives and Limitations
 
 - Legitimate administrators may enumerate local groups.
 - Security and inventory tools may perform group enumeration.
+- Azure Guest Agent activity can also generate Event ID 4799 records.
 - Event ID 4799 represents enumeration, not group membership modification.
 - The detection covers only selected groups.
 - Process names alone do not establish the legitimacy of an executable.
+- Event ID 4799 does not provide the exact PowerShell command line or returned group-member list.
 - Additional context is required before classifying activity as malicious.
 
 ## 10. MITRE ATT&CK Mapping
