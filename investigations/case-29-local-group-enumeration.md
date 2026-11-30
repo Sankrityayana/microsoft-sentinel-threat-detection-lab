@@ -105,7 +105,7 @@ The supplied 4688 output showed seven process-creation records in the visible po
 
 ## 8. Analyst Investigation Comment
 
-The historical investigation records the activity as intentional local Administrators group enumeration for controlled SOC lab testing. The current public report preserves the technical event identifiers and findings while generalising identifying host/account values. The raw Event ID 4799 records establish PowerShell as the caller and Administrators as the target; exact command text and output are treated as separately documented test evidence unless further process-command-line evidence is recovered.
+The historical investigation records the activity as intentional local Administrators group enumeration for controlled SOC lab testing. The current public report preserves the technical event identifiers and findings while generalising identifying host/account values. Event ID 4104 EventRecordId 1664 contains the exact controlled-test script block and is closely timestamped before the two Event ID 4799 records, strongly corroborating the test attribution. The returned group-member output remains a separate test artifact.
 
 ## 9. Investigation Conclusion
 
