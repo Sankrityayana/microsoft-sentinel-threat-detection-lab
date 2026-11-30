@@ -1,4 +1,3 @@
-
 # KQL-05 — Privileged Group Enumeration Analysis
 
 ## 1. Objective
@@ -15,7 +14,7 @@ This query helps establish which processes enumerate sensitive local groups and 
 | Windows Event ID | 4799 |
 | Event description | A security-enabled local group membership was enumerated |
 | Execution window | Last 7 days |
-| Monitored host | `windows-lab-vm` |
+| Monitored host (public alias) | `SOC-WIN-01` |
 | Target groups | Administrators, Remote Desktop Users |
 
 ## 3. KQL Query
@@ -57,7 +56,7 @@ SecurityEvent
 
 ## 5. Observed Results
 
-The query returned the following groups:
+The seven-day exploratory query returned these process/group combinations:
 
 | Target Group | Caller Process | Enumeration Count |
 |---|---|---:|
@@ -65,33 +64,36 @@ The query returned the following groups:
 | Remote Desktop Users | `WaAppAgent.exe` | 168 |
 | Administrators | `powershell.exe` | 4 |
 
+These are aggregate counts from the documented seven-day query execution. They are not the count for CASE-29 alone.
+
 ## 6. Security Interpretation
 
 ### Azure Guest Agent activity
 
-The `WaAppAgent.exe` process was responsible for the majority of observed enumeration events.
+The `WaAppAgent.exe` process was responsible for the majority of observed enumeration events. It was located under the Azure Guest Agent installation directory. The activity was associated with the VM's machine account. Public documentation generalises the host and machine-account identifiers.
 
-The process was located under the Azure Guest Agent installation directory:
-
-`C:\WindowsAzure\GuestAgent_2.7.41491.1243_2026-10-26_022945\WaAppAgent.exe`
-
-The observed activity was associated with the VM's computer account:
-
-`LAB\windows-lab-vm$`
-
-This activity was treated as part of the observed Azure VM management baseline.
+A separate 90-day event-level query returned seven records associated with `WaAppAgent.exe`, including enumeration of Administrators and Remote Desktop Users. These seven records are distinct from the two PowerShell records examined for CASE-29.
 
 ### Controlled PowerShell activity
 
-Four enumeration events were associated with `powershell.exe`.
+The seven-day exploratory query returned four PowerShell-associated Administrators enumeration records.
 
-The seven-day exploratory query returned four PowerShell-associated records. The DET-03 incident report documents two matching records examined for CASE-29 within the incident investigation; the counts represent different query/investigation scopes. The controlled test command was:
+For CASE-29, two specific Event ID 4799 records were examined:
+
+| EventRecordId | TimeGenerated (UTC) | Caller | Target group |
+|---:|---|---|---|
+| 46443 | 2026-11-24 11:54:48.250 | PowerShell | Administrators |
+| 46444 | 2026-11-24 11:54:48.253 | PowerShell | Administrators |
+
+Both records were returned in the supplied Azure query output. The original host and machine-account values are generalised in public documentation.
+
+The documented controlled test procedure was:
 
 ```powershell
 Get-LocalGroupMember -Group "Administrators"
 ```
 
-The command was used to inspect local Administrators group membership.
+Event ID 4799 confirms PowerShell-associated enumeration of Administrators. It does not contain the exact command line or the returned group-member list. Those details must be supported by the separate test-output evidence or correlated process/script telemetry; do not infer them from Event ID 4799 alone.
 
 ## 7. Investigation Use Cases
 
@@ -108,6 +110,7 @@ The command was used to inspect local Administrators group membership.
 - Process names alone do not establish executable legitimacy.
 - Aggregated results do not replace individual event inspection.
 - Legitimate administration and management software can generate these events.
+- The query does not expose the exact command line or returned group-member list.
 
 ## 9. Validation Status
 
@@ -115,7 +118,9 @@ The command was used to inspect local Administrators group membership.
 
 **Observed output:** Three process-and-group combinations.
 
-**Interpretation:** The query identified recurring Azure Guest Agent enumeration and the four controlled PowerShell enumeration events.
+**CASE-29 event-level verification:** EventRecordIds 46443 and 46444 were returned in the supplied Azure query output and show PowerShell as caller and Administrators as target group.
+
+**Interpretation:** The query identified recurring Azure Guest Agent enumeration and PowerShell-associated local Administrators enumeration. The exact command-to-event linkage remains subject to separate process/script evidence.
 
 ---
 
