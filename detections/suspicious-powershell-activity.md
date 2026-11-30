@@ -96,10 +96,12 @@ Observed event details:
 | Field | Observed value |
 |---|---|
 | Event ID | 4104 |
-| Computer | `windows-lab-vm` |
+| Computer (public alias) | `SOC-WIN-01` |
 | EventRecordId | 1649 |
 | Matched indicator | FromBase64String |
 | Event timestamp | 2026-11-24 10:06:36.573 UTC |
+
+The public host alias `SOC-WIN-01` is used for consistency with the investigation documentation. Original host and account identifiers are intentionally generalised for confidentiality.
 
 ## 7. Alert and Incident Investigation
 
@@ -112,7 +114,7 @@ Observed event details:
 | Analyst assessment | Expected security testing activity |
 | Alert details: Classification | Informational, expected activity |
 | Alert activity history: Determination | Security testing |
-| Current incident workflow status | New |
+| Current incident workflow status | Closed (verified 2026-11-26) |
 
 The underlying event was examined separately from the Sentinel incident.
 
