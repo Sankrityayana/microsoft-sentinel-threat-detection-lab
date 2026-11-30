@@ -1,4 +1,3 @@
-
 # Detection Engineering Library
 
 ## Overview
@@ -10,7 +9,7 @@ The detections use Windows Security telemetry collected from the monitored Windo
 ## Detection Index
 
 | ID | Detection | Event ID | Severity | MITRE ATT&CK |
-|---|---|---:|---|---|
+|---|---|---:|---:|---|
 | DET-01 | Multiple Failed Logons | 4625 | Medium | Credential Access — T1110.001 |
 | DET-02 | Suspicious PowerShell Activity | 4104 | Medium | Execution — T1059.001 |
 | DET-03 | Suspicious Local Group Enumeration | 4799 | Medium | Discovery — T1069.001 |
@@ -36,7 +35,11 @@ The three rules were configured as scheduled analytics rules with:
 
 ## Validation
 
-Each detection generated an alert and an associated Sentinel incident during controlled lab testing. Current workflow statuses: CASE-14 — Resolved; CASE-28 — New; CASE-29 — Closed.
+Each detection generated an alert and an associated Sentinel incident during controlled lab testing. Current workflow statuses:
+
+- CASE-14 — Closed; alert Resolved. Historical analyst notes record seven failed logons, while the original raw event records are currently unavailable for independent verification.
+- CASE-28 — Closed.
+- CASE-29 — Closed.
 
 The corresponding incident investigations are documented separately in the `investigations/` directory.
 
