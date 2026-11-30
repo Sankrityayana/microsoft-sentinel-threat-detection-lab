@@ -40,7 +40,7 @@ Write-Output "SOC_LAB_GROUP_ENUM_TEST_END"
 
 The recorded test output identifies a local lab-user account. The exact returned member name is generalised in this public report.
 
-**Evidence attribution limitation:** The Event ID 4799 records below confirm PowerShell-associated enumeration of the Administrators group. Event ID 4799 does not contain the PowerShell command line or the returned group-member list. Therefore, the event records alone do not prove the exact command text or output. The command and output are documented as separate controlled-test evidence; direct process-command-line corroboration is pending.
+**Correlation update:** PowerShell Operational Event ID 4104, EventRecordId 1664, was retrieved for the same host and time window. Its ScriptBlockText contains the exact marker strings and the exact `Get-LocalGroupMember -Group "Administrators"` pipeline documented above. The event timestamp is 2026-11-24 11:54:48.031 UTC, 219 ms before EventRecordId 46443 and 222 ms before EventRecordId 46444. Its script path is under the Azure Run Command Windows extension. This is strong timestamped corroboration that the two 4799 records were generated during the documented controlled test. Event ID 4104 records the script block, not the returned group-member output; the output remains supported separately by the test-output capture.
 
 ## 4. Event Evidence
 
@@ -57,17 +57,30 @@ Two Event ID 4799 records were identified in the supplied Log Analytics query ou
 | Matching records examined for CASE-29 | 2 |
 | Event timestamps (UTC) | 2026-11-24 11:54:48.250; 2026-11-24 11:54:48.253 |
 
+### Correlated PowerShell script-block evidence
+
+| Field | Observed value |
+|---|---|
+| Event ID | 4104 |
+| EventRecordId | 1664 |
+| Timestamp (UTC) | 2026-11-24 11:54:48.031 |
+| Script block ID | `0eee19cf-2878-403d-a273-19a458efe967` |
+| Script path | Azure Run Command Windows extension download path (`script47.ps1`) |
+| Script content | Exact start/end markers and `Get-LocalGroupMember -Group "Administrators"` pipeline documented in Section 3 |
+
+A second Event ID 4104 record (EventRecordId 1665) was logged at 11:54:48.263 UTC with ScriptBlockText `$global:?`. It is retained as adjacent telemetry but is not needed to establish the test-script correlation.
+
 The supplied Azure results show both events on the same host, associated with the machine account, with PowerShell as the caller and Administrators as the target group. The original hostname and account name are withheld from this public report in accordance with the project's confidentiality/generalisation policy.
 
 A separate 90-day query returned seven other Event ID 4799 records associated with the Azure Guest Agent process `WaAppAgent.exe`. Those records included both Administrators and Remote Desktop Users enumeration and are not the two PowerShell records used for CASE-29. They must not be conflated with this case.
 
 ## 5. Investigation
 
-The two CASE-29 event records were examined for caller process, target group, account context and event identifiers.
+The two CASE-29 Event ID 4799 records were examined for caller process, target group, account context and event identifiers. Both show PowerShell as the caller and Administrators as the target group.
 
-Both records show PowerShell-associated enumeration of the local Administrators group. This is consistent with the documented controlled test procedure.
+The Event ID 4104 record (EventRecordId 1664) contains the exact controlled-test script block. It was logged 219 ms before EventRecordId 46443 and 222 ms before EventRecordId 46444. The matching script content and tight timestamp relationship provide strong corroboration that the two 4799 events arose during the controlled enumeration test.
 
-The supplied event details do not include the exact process command line or returned group members. A matching Event ID 4688 process-creation record, PowerShell operational/script evidence, or a readable approved test-output capture would strengthen direct command-to-event correlation.
+The supplied 4688 output showed seven process-creation records in the visible portion of a 15-result query, including Azure monitoring/management extension processes, command interpreters and console hosts. The visible rows did not establish a PowerShell process command line, so 4688 is not used as the primary command correlation. Event ID 4104 does not contain the returned group-member list; that output remains a separate test artifact.
 
 ## 6. Findings
 
@@ -77,7 +90,8 @@ The supplied event details do not include the exact process command line or retu
 - Both records identify Administrators as the target group.
 - The public host alias is `SOC-WIN-01`; identifying host and machine-account strings are generalised.
 - The documented controlled test procedure uses `Get-LocalGroupMember -Group "Administrators"`.
-- The exact command-to-event linkage and returned member list are not independently established by Event ID 4799 alone.
+- Event ID 4104, EventRecordId 1664, contains the exact controlled-test script block and precedes the two 4799 events by 219 ms and 222 ms, strongly corroborating the test-to-event relationship.
+- Event ID 4104 does not record the returned group-member list; that remains separately documented test-output evidence.
 - Separate Azure Guest Agent Event ID 4799 records are excluded from CASE-29 evidence.
 - No evidence of unauthorized group modification or account compromise was identified in the investigated activity.
 
@@ -97,7 +111,7 @@ The historical investigation records the activity as intentional local Administr
 
 The detection identified two PowerShell-associated Event ID 4799 records targeting the local Administrators group. These records are consistent with the documented controlled enumeration test. The alert was classified as expected security testing and the case workflow status is recorded as Closed.
 
-The event records do not independently expose the exact PowerShell command or returned group-member list. This evidence boundary is retained explicitly rather than overstating the event data.
+The Event ID 4104 script-block record provides direct script-content evidence and strong timestamped correlation to the two Event ID 4799 records. The returned group-member list is not present in the 4104 record and remains supported by the separate test-output artifact.
 
 ## 10. Evidence to Attach
 
@@ -106,7 +120,8 @@ The event records do not independently expose the exact PowerShell command or re
 3. Event ID 4799 query results showing EventRecordIds 46443 and 46444.
 4. Controlled PowerShell command and output capture.
 5. Incident classification and closed status.
-6. If available, Event ID 4688 or PowerShell operational evidence that directly correlates the command to the event timestamps.
+6. Event ID 4104 EventRecordId 1664 script-block evidence for the controlled test (retrieved and correlated); retain the associated query output.
+7. Controlled test-output capture for the returned group-member list, which is not included in Event ID 4104.
 
 ---
 
