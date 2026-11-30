@@ -37,7 +37,7 @@ The initial aggregate query returned 966 events, and a later execution returned 
 |---|---|---|---|
 | DET-01 — Multiple Failed Logons | Historical Sentinel alert activity records seven failed Event ID 4625 logons during controlled testing | Incident 136680 and alert history verified; detection condition and analyst notes corroborate the historical test. Original seven raw events are not currently retrievable | CASE-14 — Closed; alert Resolved |
 | DET-02 — Suspicious PowerShell Activity | Benign Base64 decoding script using `FromBase64String` | Event ID 4104 confirmed; detection generated an incident; closing note submitted and case closure verified on 2026-11-26 | CASE-28 — Closed |
-| DET-03 — Suspicious Local Group Enumeration | Documented controlled PowerShell local Administrators enumeration test | EventRecordIds 46443 and 46444 confirmed in supplied Azure query output; both Event ID 4799, PowerShell caller, Administrators target. Exact command-to-event linkage and returned member list require separate corroboration | CASE-29 — Closed |
+| DET-03 — Suspicious Local Group Enumeration | Documented controlled PowerShell local Administrators enumeration test | EventRecordIds 46443 and 46444 confirmed; both Event ID 4799, PowerShell caller, Administrators target. Event ID 4104 EventRecordId 1664 contains the exact test script block at 11:54:48.031 UTC, 219 ms and 222 ms before the 4799 events, strongly corroborating the controlled test. Returned member list remains a separate test artifact | CASE-29 — Closed |
 
 These are controlled positive tests. They do not establish detection coverage for all attack variations or production false-positive rates. Cloud incident identifiers are omitted from this public matrix.
 
@@ -47,7 +47,7 @@ These are controlled positive tests. They do not establish detection coverage fo
 |---|---|---|---|
 | CASE-14 | Informational, expected activity; Security testing | Case Closed; alert Resolved (verified in Defender case and alert views) | Historical alert activity records seven failed logons on win-soc-lab-01. Original raw events are unavailable in current Log Analytics/Related events; seven-event count is analyst-note evidence, not independently retrievable raw telemetry |
 | CASE-28 | Alert Classification: Informational, expected activity; Determination recorded in alert activity history: Security testing; analyst closing note submitted | Closed (verified in Defender Cases list on 2026-11-26) | Case-level summary Classification and Determination columns remained Unknown in the list; alert-level metadata is distinct |
-| CASE-29 | Informational, expected activity; Security testing | Closed | EventRecordIds 46443 and 46444 confirmed; host/account values are generalised publicly. Event ID 4799 does not independently prove exact command text or returned member list |
+| CASE-29 | Informational, expected activity; Security testing | Closed | EventRecordIds 46443 and 46444 confirmed; host/account values are generalised publicly. Event ID 4104 EventRecordId 1664 contains the exact test script block and closely precedes the two 4799 events. Returned member list remains separately evidenced |
 
 Classification, determination and workflow status are separate incident attributes. Do not infer one from another.
 
