@@ -45,7 +45,7 @@ These are controlled positive tests. They do not establish detection coverage fo
 
 | Case | Analyst assessment | Recorded workflow status | Metadata caveat |
 |---|---|---|---|
-| CASE-14 | Informational, expected activity; Security testing | Case Closed; alert Resolved (verified in Defender case and alert views) | Historical alert activity records seven failed logons on win-soc-lab-01. Original raw events are unavailable in current Log Analytics/Related events; seven-event count is analyst-note evidence, not independently retrievable raw telemetry |
+| CASE-14 | Informational, expected activity; Security testing | Case Closed; alert Resolved (verified in Defender case and alert views) | Historical alert activity records seven failed logons on SOC-WIN-01. Original raw events are unavailable in current Log Analytics/Related events; seven-event count is analyst-note evidence, not independently retrievable raw telemetry |
 | CASE-28 | Alert Classification: Informational, expected activity; Determination recorded in alert activity history: Security testing; analyst closing note submitted | Closed (verified in Defender Cases list on 2026-11-26) | Case-level summary Classification and Determination columns remained Unknown in the list; alert-level metadata is distinct |
 | CASE-29 | Informational, expected activity; Security testing | Closed | EventRecordIds 46443 and 46444 confirmed; host/account values are generalised publicly. Event ID 4104 EventRecordId 1664 contains the exact test script block and closely precedes the two 4799 events. Returned member list remains separately evidenced |
 
