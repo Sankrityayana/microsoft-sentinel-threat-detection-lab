@@ -29,7 +29,7 @@ This lab demonstrates that workflow using Microsoft Azure and Microsoft Sentinel
 
 ## What happens in the lab?
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A["Windows Server lab endpoint"] --> B["Windows Security and PowerShell logs"]
     B --> C["Azure Monitor Agent"]
@@ -40,7 +40,7 @@ flowchart TD
     F --> H["Scheduled analytics detections"]
     H --> I["Alerts and incidents"]
     I --> J["Analyst investigation and disposition"]
-\`\`\`
+```
 
 In plain language:
 
@@ -142,7 +142,7 @@ The lab VM was documented as having no directly assigned public IP and no custom
 - DET-02's revised repository query has not yet been synchronized to the live rule.
 - DET-03's entity mapping and incident grouping behaviour remain to be tested.
 - CASE-14's original raw event records are unavailable; CASE-32 lacks event-level evidence in the report.
-- Screenshot inventory and repository-history secret scanning are not yet complete.
+- The repository contains an index of 22 screenshot files; visual review and confirmation of redaction are still pending. A full repository-history secret scan has also not been completed.
 - No automated containment, remediation or SOAR workflow is implemented.
 - No production false-positive rate, detection efficacy benchmark or service-level objective has been measured.
 
