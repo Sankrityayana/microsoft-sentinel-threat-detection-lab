@@ -1,122 +1,53 @@
-
 # Project Evidence
 
-## 1. Overview
+## Purpose
 
-This directory contains the evidence inventory and, as screenshots are captured, supporting screenshots from implementation, testing and investigation of the Microsoft Sentinel Threat Detection and Incident Investigation Lab.
+This directory organizes supporting evidence for the Microsoft Sentinel Threat Detection & Incident Investigation Lab. Evidence includes configuration captures, telemetry/query results and incident-investigation material.
 
-The evidence is intended to demonstrate the actual configurations, telemetry ingestion, detection execution and incident investigation activities performed during the project.
+## Evidence coverage
 
-## 2. Evidence Categories
-
-| Category | Evidence |
+| Area | Current documented coverage |
 |---|---|
-| Azure Infrastructure | Resource groups, VM configuration and workspace |
-| Microsoft Sentinel | Sentinel workspace and analytics configuration |
-| Azure Monitor Agent | AMA installation and extension status |
-| Data Collection Rules | DCR data sources, destinations and VM association |
-| Telemetry Ingestion | Windows Security events and PowerShell Event ID 4104 |
-| KQL Threat Hunting | Execution results of the eight hunting queries |
-| Detection Engineering | Three scheduled analytics rule configurations |
-| Alert Generation | Alerts generated during controlled testing |
-| Incident Investigation | Investigation findings and event evidence |
-| Incident Workflow | Classification, analyst notes and current incident status |
+| Azure infrastructure and collection | Architecture and configuration are documented; current AMA/DCR and ingestion screenshots are still needed |
+| KQL hunting | Screenshot files are present for KQL-01, KQL-02, KQL-04, KQL-05, KQL-06 and KQL-08; KQL-03 and KQL-07 screenshots are not listed |
+| Scheduled detections | A general analytics-rules overview image is present; individual DET-01, DET-02 and DET-03 configuration evidence is still needed |
+| CASE-14 | Three screenshot files are listed; the original seven raw Event ID 4625 records are no longer retrievable |
+| CASE-28 | Five screenshot files are listed, including a PowerShell Script Block capture |
+| CASE-29 | Seven screenshot files are listed, including Event ID 4799 results and controlled PowerShell test output |
+| CASE-30 and CASE-31 | Event-level evidence is documented in the case reports, but dedicated investigation screenshots are not listed |
+| CASE-32 | Case-level closure is documented; event-level and alert-level evidence remains incomplete |
 
-## 3. Investigation Evidence
+## Screenshot inventory
 
-### CASE-14 — Multiple Failed Logons
+The current `screenshots/` directory contains **22 PNG files**. The exact filenames and their evidence descriptions are maintained in the [Screenshot Evidence Register](screenshots/README.md).
 
-- Sentinel incident overview
-- Event ID 4625 query results
-- Failed authentication test output
-- Incident classification and resolution
+A committed file is not automatically approved evidence. All 22 images still require visual review for:
+- Readability and sufficient technical context.
+- Correct association with the documented case, query or configuration.
+- Redaction of personal information, account names, host identifiers, subscription/workspace/resource IDs and other sensitive values.
+- Preservation of original event IDs, timestamps, query results, counts and outcomes.
 
-### CASE-28 — Suspicious PowerShell Activity
+## Priority evidence still to capture
 
-- Sentinel incident overview
-- Event ID 4104 query results
-- Controlled Base64 decoding test
-- Detection indicator match
-- Incident classification and final status
+1. Current AMA/DCR configuration and successful event ingestion.
+2. DET-01 live rule configuration and successful scheduled execution using the revised rolling-window test.
+3. DET-02 updated live query and successful rule validation.
+4. DET-03 entity mappings and a subsequent matching alert joining an existing incident.
+5. KQL-03 and KQL-07 execution results.
+6. CASE-30 and CASE-31 investigation views.
+7. CASE-32 alert details and underlying events, if still available.
 
-### CASE-29 — Suspicious Local Group Enumeration
+Do not recreate portal screens or modify evidence values to make a test appear successful. If historical raw telemetry is no longer available, preserve that limitation in the case report rather than substituting unrelated screenshots.
 
-- Sentinel incident overview
-- Event ID 4799 query results
-- Controlled PowerShell enumeration output
-- Incident classification and resolution
+## Evidence handling
 
-### CASE-30 and CASE-31 — Subsequent Local Group Enumeration Cases
+- Use original Azure/Sentinel captures or clearly identified redacted copies.
+- Keep relevant query text, event IDs, timestamps and results readable.
+- Remove credentials, tokens and sensitive identifiers before public upload.
+- Link each image to the claim it actually supports.
+- Distinguish query execution from scheduled-rule alert generation, and alert generation from incident creation or grouping.
+- Mark an image reviewed only after opening and checking the actual file.
 
-- Case reports document correlated Event ID 4104 and 4799 records.
-- Screenshot evidence for these later cases is not currently listed in the committed screenshot directory.
+## Evidence integrity
 
-### CASE-32 — Case-Level Closure Record
-
-- Case report documents closure as Security testing based on user confirmation.
-- Event-level and alert-level supporting evidence remains incomplete.
-
-### CASE-30 — Suspicious Local Group Enumeration
-
-- Event ID 4104 script-block record
-- Two correlated Event ID 4799 records
-- Separate command output
-- Alert disposition and case closure
-
-### CASE-31 — Suspicious Local Group Enumeration
-
-- Event ID 4104 script-block record
-- Two correlated Event ID 4799 records
-- Separate command output
-- Closely timed Azure Run Command Activity Log context (does not prove exact script linkage)
-
-### CASE-32 — Suspicious Local Group Enumeration
-
-- Case-level closure record only
-- Event-level and alert-level technical evidence remains incomplete
-
-## 4. Screenshot Directory
-
-Screenshots will be organized under:
-
-`screenshots/`
-
-Use descriptive filenames that identify the component or activity.
-
-Examples:
-
-- `azure-resource-groups.png`
-- `log-analytics-workspace.png`
-- `windows-vm-configuration.png`
-- `ama-extension-status.png`
-- `dcr-configuration.png`
-- `security-event-ingestion.png`
-- `powershell-event-4104.png`
-- `detection-det-01.png`
-- `detection-det-02.png`
-- `detection-det-03.png`
-- `case-14-investigation.png`
-- `case-28-investigation.png`
-- `case-29-investigation.png`
-
-## 5. Evidence Handling
-
-Before publishing screenshots:
-
-- Remove subscription IDs and personal account information.
-- Hide credentials, tokens and sensitive identifiers.
-- Check that the screenshot supports the associated documentation.
-- Preserve enough context to understand what is being demonstrated.
-- Avoid editing screenshots in a way that changes the underlying evidence.
-
-## 6. Current Evidence Status
-
-Azure infrastructure details are documented in [Azure Infrastructure Reference](../docs/azure-infrastructure/README.md), so infrastructure screenshots are not required. The screenshot register is a planned capture list and must be reconciled against the repository tree before publishing an exact count. The currently committed screenshot files are listed in the [screenshot evidence index](screenshots/README.md). Additional planned captures across data collection, KQL, detection configuration and incident investigations remain pending. Do not describe the screenshot evidence collection as complete until each planned item has been captured, committed and reviewed.
-
-## 7. Evidence Integrity
-
-Screenshots are supporting evidence, not substitutes for technical documentation.
-
-Each screenshot should correspond to an actual configuration, query execution or investigation result.
-
-Do not include fabricated, recreated or misleading screenshots.
+Screenshots support technical documentation; they do not replace source event data or a complete investigation. A case-closure screenshot does not prove detection logic is correct, a query screenshot does not prove a scheduled rule generated an alert, and an alert screenshot does not establish malicious activity.
