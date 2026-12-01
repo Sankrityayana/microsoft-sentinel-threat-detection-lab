@@ -121,7 +121,7 @@ Three scheduled analytics detections were implemented.
 | DET-02 | Suspicious PowerShell Activity | 4104 | Medium |
 | DET-03 | Suspicious Local Group Enumeration | 4799 | Medium |
 
-Each rule was configured with a five-minute execution frequency and a five-minute lookup period.
+All three rules use a five-minute execution frequency in the recorded configuration. DET-02 and DET-03 have a five-minute lookup period; DET-01's revised rolling-window query requires a 15-minute lookup period, which remains a separate live-portal update and verification task.
 
 All three detections generated alerts and associated Sentinel incidents during controlled testing.
 
