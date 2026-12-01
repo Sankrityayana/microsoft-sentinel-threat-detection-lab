@@ -59,8 +59,8 @@ Test command:
 
 ```powershell
 $computer = $env:COMPUTERNAME
-$user = "lab-user"
-net use \\localhost\IPC$ /user:$computer\$user InvalidPassword9281
+$user = "<GENERALised_TEST_ACCOUNT>"
+net use \\localhost\IPC$ /user:$computer\$user <INTENTIONALLY_INVALID_PASSWORD>
 ```
 
 The command returned:
@@ -74,7 +74,7 @@ The resulting Windows Security event contained:
 | Field | Observed value |
 |---|---|
 | Event ID | 4625 |
-| Computer | `windows-lab-vm` |
+| Computer | `SOC-WIN-01` |
 | Account | `<GENERALised_TEST_ACCOUNT>` |
 | IP address | `::1` |
 | Logon type | 3 |
