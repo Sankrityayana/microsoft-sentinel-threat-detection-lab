@@ -43,20 +43,21 @@ SecurityEvent
 | where TimeGenerated > ago(5m)
 | where EventID == 4104
 | extend ScriptBlockText = extract(
-    '<Data Name="ScriptBlockText">([^<]*)</Data>',
+    @"(?s)<Data Name=""ScriptBlockText"">(.*?)</Data>",
     1,
     EventData
 )
 | where isnotempty(ScriptBlockText)
-| extend MatchedIndicator = case(
-    ScriptBlockText contains "DownloadString", "DownloadString",
-    ScriptBlockText contains "EncodedCommand", "EncodedCommand",
-    ScriptBlockText contains "FromBase64String", "FromBase64String",
-    ScriptBlockText contains "Net.WebClient", "Net.WebClient",
-    ScriptBlockText contains "Start-BitsTransfer", "Start-BitsTransfer",
-    "No match"
+| extend IndicatorMatches = pack_array(
+    iff(ScriptBlockText contains "DownloadString", "DownloadString", ""),
+    iff(ScriptBlockText contains "EncodedCommand", "EncodedCommand", ""),
+    iff(ScriptBlockText contains "FromBase64String", "FromBase64String", ""),
+    iff(ScriptBlockText contains "Net.WebClient", "Net.WebClient", ""),
+    iff(ScriptBlockText contains "Start-BitsTransfer", "Start-BitsTransfer", "")
 )
-| where MatchedIndicator != "No match"
+| mv-expand MatchedIndicator = IndicatorMatches
+| extend MatchedIndicator = tostring(MatchedIndicator)
+| where isnotempty(MatchedIndicator)
 | project TimeGenerated, Computer, EventRecordId, MatchedIndicator, ScriptBlockText
 ```
 
