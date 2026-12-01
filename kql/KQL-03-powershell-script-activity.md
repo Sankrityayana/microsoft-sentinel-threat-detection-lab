@@ -56,7 +56,7 @@ The query returned:
 
 | Field | Observed result |
 |---|---|
-| Computer | `windows-lab-vm` |
+| Computer | `SOC-WIN-01` |
 | Event count | 727 |
 | First observed event | 2026-11-24 02:27:53.632 UTC |
 | Last observed event | 2026-11-24 12:43:23.526 UTC |
