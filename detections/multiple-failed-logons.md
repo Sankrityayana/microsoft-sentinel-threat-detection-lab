@@ -106,7 +106,7 @@ A controlled authentication test was performed by generating repeated failed log
 
 The test generated seven failed logon events for the account:
 
-`windows-lab-vm\SOC_Lab_InvalidUser_9281`
+`SOC-WIN-01\<CONTROLLED_TEST_ACCOUNT>`
 
 The observed events included:
 
