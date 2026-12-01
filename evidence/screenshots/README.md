@@ -21,7 +21,7 @@ Azure infrastructure configuration is documented in [Azure Infrastructure Refere
 | EV-05 | `security-event-ingestion.png` | Windows Security events in Log Analytics | Pending capture |
 | EV-06 | `powershell-event-4104.png` | PowerShell Script Block Logging ingestion | Pending capture |
 
-Additional supporting evidence: `case-28-powershell-scriptblock.png` captures four Event ID 4104 records containing the controlled marker `SOC_LAB_POWERSHELL_DETECTION_TEST_2026` on `win-soc-lab-01` (24 Nov 2026). This demonstrates controlled script-block test activity; it does not independently prove alert correlation.
+Additional supporting evidence: `case-28-powershell-scriptblock.png` captures four Event ID 4104 records containing the controlled marker `SOC_LAB_POWERSHELL_DETECTION_TEST_2026` on `SOC-WIN-01` (24 Nov 2026). This demonstrates controlled script-block test activity; it does not independently prove alert correlation.
 
 ## 2. KQL Threat Hunting
 
@@ -69,4 +69,4 @@ Additional supporting evidence: `case-28-powershell-scriptblock.png` captures fo
 
 The CASE-28 alert-list screenshot supports the case overview and alert-list state (Closed, Medium severity, Resolved alert, Execution category). The separate EV-19 incident-detail screenshot is still pending. The PowerShell ScriptBlock marker screenshot supports the controlled Event ID 4104 test. Together they provide supporting evidence for the case, but do not independently prove every alert-to-event correlation step or replace the remaining incident-detail, alert-classification and closure-note captures.
 
-CASE-14's original seven Event ID 4625 records are not currently retrievable from Log Analytics or the alert's Related events view. The historical Sentinel alert/activity notes record seven failed logons on `win-soc-lab-01`; the case report distinguishes this historical analyst-note evidence from independently retrievable raw telemetry. Update checklist items only after corresponding evidence has been committed and reviewed.
+CASE-14's original seven Event ID 4625 records are not currently retrievable from Log Analytics or the alert's Related events view. The historical Sentinel alert/activity notes record seven failed logons on `SOC-WIN-01`; the case report distinguishes this historical analyst-note evidence from independently retrievable raw telemetry. Update checklist items only after corresponding evidence has been committed and reviewed.
