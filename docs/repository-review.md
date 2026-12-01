@@ -6,7 +6,7 @@
 
 The repository contains the project overview, architecture, environment, deployment, ingestion, detection engineering, investigation methodology, limitations, validation matrix, eight KQL query documents, three detection documents and six case reports (CASE-14 and CASE-28 through CASE-32). This review is a dated snapshot; later cases and documentation changes are tracked in the project audit report.
 
-The recorded implementation and controlled tests are documented. KQL-08 includes a selected event-level review of nine scheduled-task groups. CASE-14's incident and alert history were rechecked in Microsoft Defender: the case is Closed, its alert is Resolved, and historical analyst notes record seven failed Event ID 4625 logons on the generalized lab endpoint. The original seven raw events are not currently retrievable in Log Analytics or the alert's Related events view; the report now labels this as a historical-note-supported result with a raw-telemetry availability limitation. Screenshot checklist counts require reconciliation against the current repository tree.
+The recorded implementation and controlled tests are documented. KQL-08 includes a selected event-level review of nine scheduled-task groups. CASE-14's incident and alert history were rechecked in Microsoft Defender: the case is Closed, its alert is Resolved, and historical analyst notes record seven failed Event ID 4625 logons on the generalized lab endpoint. The original seven raw events are not currently retrievable in Log Analytics or the alert's Related events view; the report now labels this as a historical-note-supported result with a raw-telemetry availability limitation. The screenshot register now reconciles with the current repository tree: 22 PNG files are listed, but their visual contents and redactions still require review.
 
 ## Work Completed During This Review
 
@@ -35,7 +35,7 @@ Before public release, enable GitHub secret scanning/push protection if availabl
 ## Outstanding Work (Excluding Screenshots)
 
 1. **Security history assurance:** The targeted current-content search is not a full secret scan and did not inspect Git history. Use GitHub secret scanning/push protection where available and rotate any real credential that may have been committed.
-2. **Evidence capture:** The screenshot index records five committed screenshots and additional planned captures still pending; capture remaining items with sensitive values redacted.
+2. **Evidence capture:** The screenshot index records 22 committed PNG files. Their visual review and redaction checks remain pending, and additional high-value captures are still needed for individual detection configurations, KQL-03/KQL-07, AMA/DCR ingestion and CASE-30/CASE-31.
 
 ## Evidence Excluded by Request
 
@@ -55,6 +55,6 @@ The screenshot inventory was reviewed after the CASE-28 alert-list and PowerShel
 
 **Live Azure verification:** Performed on 2026-11-26: AMA health/version, DCR source/XPath/destination, VM association count, all three enabled analytics rules and fresh SecurityEvent ingestion were checked in the portal.
 
-**Screenshot evidence:** Approved genericised screenshots are accepted when they preserve technical meaning. Reconcile the screenshot checklist against the current repository tree before stating committed/pending totals.
+**Screenshot evidence:** Approved genericised screenshots are accepted when they preserve technical meaning. The screenshot register now lists 22 committed PNG files; visual review and redaction checks remain outstanding.
 
 The project can be presented as a documented, controlled single-host Sentinel lab with live configuration and ingestion checks performed on 2026-11-26. It should not be described as production-ready, fully screenshot-evidenced, or subject to a complete forensic/secret audit.
