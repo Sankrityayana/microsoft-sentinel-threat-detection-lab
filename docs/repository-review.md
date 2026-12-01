@@ -6,7 +6,7 @@
 
 The repository contains the project overview, architecture, environment, deployment, ingestion, detection engineering, investigation methodology, limitations, validation matrix, eight KQL query documents, three detection documents and six case reports (CASE-14 and CASE-28 through CASE-32). This review is a dated snapshot; later cases and documentation changes are tracked in the project audit report.
 
-The recorded implementation and controlled tests are documented. KQL-08 includes a selected event-level review of nine scheduled-task groups. CASE-14's incident and alert history were rechecked in Microsoft Defender: incident 136680 is Closed, its alert is Resolved, and the historical analyst notes record seven failed Event ID 4625 logons on win-soc-lab-01. The original seven raw events are not currently retrievable in Log Analytics or the alert's Related events view; the report now labels this as a historical-note-supported result with a raw-telemetry availability limitation. Screenshot checklist counts require reconciliation against the current repository tree.
+The recorded implementation and controlled tests are documented. KQL-08 includes a selected event-level review of nine scheduled-task groups. CASE-14's incident and alert history were rechecked in Microsoft Defender: the case is Closed, its alert is Resolved, and historical analyst notes record seven failed Event ID 4625 logons on the generalized lab endpoint. The original seven raw events are not currently retrievable in Log Analytics or the alert's Related events view; the report now labels this as a historical-note-supported result with a raw-telemetry availability limitation. Screenshot checklist counts require reconciliation against the current repository tree.
 
 ## Work Completed During This Review
 
@@ -16,7 +16,7 @@ The recorded implementation and controlled tests are documented. KQL-08 includes
 - Preserved the distinction between CASE-28 alert-level classification/determination and its separate case workflow status; CASE-28 was subsequently closed with a documented analyst note and the Closed status was verified in the live Defender Cases list on 2026-11-26.
 - Generalized exposed lab host/account identifiers in selected query and detection documents where exact values were not necessary to explain the method.
 - Added a technical walkthrough and interview guide covering architecture, telemetry, three detections, eight hunting queries, investigation workflow, limitations and reproduction sequence.
-- Performed targeted GitHub code searches for the known subscription identifier, common secret/token terms, email-like strings, private host IP and exposed host/account labels.
+- Performed targeted GitHub code searches for a known subscription identifier, common secret/token terms, email-like strings, private host IP and exposed host/account labels.
 - Documented KQL-08's nine task groups, selected task definitions, selected process correlations, assessment and limitations.
 - Updated the KQL index and validation matrix to reflect the KQL-08 investigation.
 - Rechecked live Azure Monitor Agent status (1.45.0.0, Provisioning succeeded, Handler Ready), DCR Windows Event Logs source and XPath filters, PowerShell Event ID 4104 collection, Log Analytics destination and VM DCR association count.
@@ -49,7 +49,7 @@ The screenshot inventory was reviewed after the CASE-28 alert-list and PowerShel
 
 **Detection engineering:** Three scheduled analytics rules and controlled positive tests documented.
 
-**Incident investigation:** This review originally covered three then-current cases. The repository now contains six case records; see the current investigation index and project audit report for evidence depth and status. CASE-14 incident 136680 is Closed and its alert is Resolved; the seven-event claim is corroborated by historical analyst notes, but original raw telemetry is currently unavailable. CASE-28 has a submitted closing note.
+**Incident investigation:** This review originally covered three then-current cases. The repository now contains six case records; see the current investigation index and project audit report for evidence depth and status. CASE-14 is Closed and its alert is Resolved; the seven-event claim is corroborated by historical analyst notes, but original raw telemetry is currently unavailable. CASE-28 has a submitted closing note.
 
 **Targeted public-repository exposure review:** Performed; no known subscription ID or common credential marker was found in the searched content. Not a guarantee that no secret exists, and Git history was not audited.
 
