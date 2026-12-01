@@ -48,7 +48,7 @@ The investigations follow a structured workflow:
 - Incident ID: 136680
 - Windows Event ID: 4625
 - Controlled activity: Repeated invalid-password authentication attempts
-- Historical analyst notes: 7 failed attempts on `win-soc-lab-01`
+- Historical analyst notes: 7 failed attempts on `SOC-WIN-01`
 - Classification: Informational, expected activity
 - Determination: Security testing
 - Alert status: Resolved
