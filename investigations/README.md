@@ -45,7 +45,6 @@ The investigations follow a structured workflow:
 
 ### CASE-14 — Multiple Failed Logons
 
-- Incident ID: 136680
 - Windows Event ID: 4625
 - Controlled activity: Repeated invalid-password authentication attempts
 - Historical analyst notes: 7 failed attempts on `SOC-WIN-01`
