@@ -33,12 +33,48 @@ The query selects one qualifying window per computer/account per execution to re
 ## 4. KQL Detection Query
 
 ```kusto
-SecurityEvent
-| where TimeGenerated > ago(5m)
-| where EventID == 4625
-| summarize FailedAttempts = count()
-    by Computer, TargetAccount = Account, bin(TimeGenerated, 5m)
+let DetectionWindow = 5m;
+let EvaluationHorizon = 15m;
+let LatestEligibleWindowEnd = 10m;
+let Events =
+    SecurityEvent
+    | where TimeGenerated >= ago(EvaluationHorizon)
+    | where EventID == 4625
+    | project
+        TimeGenerated,
+        Computer,
+        TargetAccount = Account,
+        EventRecordId;
+Events
+| project
+    WindowStart = TimeGenerated,
+    Computer,
+    TargetAccount
+| join kind=inner (
+    Events
+    | project
+        EventTime = TimeGenerated,
+        Computer,
+        TargetAccount,
+        EventRecordId
+) on Computer, TargetAccount
+| where EventTime >= WindowStart
+    and EventTime < WindowStart + DetectionWindow
+| summarize
+    FailedAttempts = count(),
+    WindowEnd = max(EventTime),
+    EventRecordIds = make_set(EventRecordId, 20)
+    by WindowStart, Computer, TargetAccount
 | where FailedAttempts >= 5
+| where WindowEnd >= ago(LatestEligibleWindowEnd)
+| summarize arg_min(WindowStart, *) by Computer, TargetAccount
+| project
+    Computer,
+    TargetAccount,
+    FailedAttempts,
+    WindowStart,
+    WindowEnd,
+    EventRecordIds
 ```
 
 ## 5. Detection Threshold
