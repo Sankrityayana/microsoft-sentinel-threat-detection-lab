@@ -46,6 +46,16 @@ The evidence is intended to demonstrate the actual configurations, telemetry ing
 - Controlled PowerShell enumeration output
 - Incident classification and resolution
 
+### CASE-30 and CASE-31 — Subsequent Local Group Enumeration Cases
+
+- Case reports document correlated Event ID 4104 and 4799 records.
+- Screenshot evidence for these later cases is not currently listed in the committed screenshot directory.
+
+### CASE-32 — Case-Level Closure Record
+
+- Case report documents closure as Security testing based on user confirmation.
+- Event-level and alert-level supporting evidence remains incomplete.
+
 ### CASE-30 — Suspicious Local Group Enumeration
 
 - Event ID 4104 script-block record
