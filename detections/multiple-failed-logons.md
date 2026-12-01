@@ -13,7 +13,7 @@
 | Event ID | 4625 |
 | MITRE ATT&CK tactic | Credential Access |
 | MITRE ATT&CK technique | T1110.001 — Password Guessing (relevant behavior) |
-| Execution frequency | 5 minutes (existing portal configuration; recheck after query update) |
+| Execution frequency | 5 minutes (saved in portal; rule remains Enabled, observed 2026-12-01) |
 | Query evaluation horizon | 15 minutes |
 | Detection window | Rolling 5 minutes |
 | Late-arrival allowance | 5 minutes (initial engineering allowance; not established as a measured baseline) |
@@ -95,7 +95,7 @@ The threshold is a basic lab configuration and should be tuned according to the 
 | Rule name | SOC Lab - Multiple Failed Logons |
 | Rule type | Scheduled |
 | Run query every | 5 minutes |
-| Lookup data from last | 15 minutes (must be set in the portal to match the query horizon) |
+| Lookup data from last | 15 minutes (user reported saved in portal on 2026-12-01; reopen rule to independently confirm exact persisted value) |
 | Alert threshold | Greater than 0 |
 | Event grouping | Group all events into a single alert |
 | Incident creation | Enabled |
