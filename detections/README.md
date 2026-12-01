@@ -24,7 +24,7 @@ The detections use Windows Security telemetry collected from the monitored Windo
 
 ## Common Configuration
 
-The scheduled rules use a five-minute execution frequency in the recorded configuration. DET-01 now uses a rolling five-minute query over a 15-minute evaluation horizon. Its Sentinel lookup period must be set to 15 minutes in the portal and verified after saving. The repository update does not itself change the live analytics-rule configuration.
+The scheduled rules use a five-minute execution frequency in the recorded configuration. DET-01 now uses a rolling five-minute query over a 15-minute evaluation horizon. Its Sentinel lookup period must be set to 15 minutes in the portal and verified after saving. The repository update does not itself change the live analytics-rule configuration. DET-02's revised multiline extraction and multi-indicator query must also be copied into the live Sentinel analytics rule and validated there; that portal update has not been confirmed.
 - Alert threshold: Greater than zero
 - Event grouping: Group all events into a single alert
 - Incident creation: Enabled
