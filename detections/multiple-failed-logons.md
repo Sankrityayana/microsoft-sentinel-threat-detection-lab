@@ -121,6 +121,25 @@ The observed events included:
 
 The analytics rule generated a Sentinel incident.
 
+### Additional rolling-window validation — 1 December 2026
+
+A separate controlled test was performed after the rolling-window query was saved. Five intentionally unsuccessful network logon attempts were made against a dedicated temporary standard local test account. The authentication calls all returned Win32 error 1326 (logon failure). Sentinel ingested five corresponding Event ID 4625 records.
+
+| Field | Observed result |
+|---|---|
+| Event count | 5 |
+| Event IDs | 4625 |
+| Logon type | 3 (network) |
+| Status / SubStatus | 0xc000006d / 0xc000006a |
+| First event | 2026-12-01 12:50:59.572 UTC |
+| Last event | 2026-12-01 12:51:07.614 UTC |
+| EventRecordIds | 57273, 57275, 57277, 57279, 57281 |
+| Account / host | Generalised in this public report |
+
+The revised rolling-window KQL returned one qualifying row for the test account with `FailedAttempts = 5`, a window from 12:50:59.572 to 12:51:07.614 UTC, and all five EventRecordIds. This confirms that the query detected the five-event cluster in actual ingested Sentinel telemetry.
+
+**Scope limitation:** This validates the query logic against controlled telemetry. It does not yet prove that the saved scheduled analytics rule executed successfully, generated a new alert/incident from this test, or handled repeat alerts as intended. Those remain separate live-rule validations.
+
 ## 8. Incident Investigation
 
 | Property | Value |
