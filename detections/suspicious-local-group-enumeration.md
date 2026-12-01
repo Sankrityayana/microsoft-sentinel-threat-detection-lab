@@ -145,3 +145,36 @@ The mapping represents the behavior monitored by the detection. The controlled t
 ---
 
 **Project:** Microsoft Sentinel Threat Detection and Incident Investigation Lab
+
+
+## 11. Additional Case Validation — 30 November to 1 December 2026
+
+The following subsequent cases show repeated detections of the same local Administrators enumeration pattern. Each case is retained separately rather than merged.
+
+### CASE-30
+
+- Event ID 4104 EventRecordId 1726 contained the controlled test script.
+- Event ID 4799 EventRecordIds 55306 and 55307 followed approximately 1.35 seconds later.
+- Both 4799 records targeted Administrators and shared PowerShell caller process ID `0x133c`.
+- Separate command output showed one local user member.
+- Alert classification was set to Informational, expected activity; determination Security testing; alert Resolved; case Closed.
+- A separate 4104 record (EventRecordId 1727) contained `$global:?` and was not attributed to the test.
+
+### CASE-31
+
+- Event ID 4104 EventRecordId 1768 contained the same controlled test script.
+- Event ID 4799 EventRecordIds 57305 and 57306 followed approximately one second later.
+- Both 4799 records targeted Administrators and shared PowerShell caller process ID `0xe7c`.
+- Separate command output showed one local user member.
+- Azure Activity Log recorded a successful Run Command operation under the lab user's account at 18:37:20.928 IST, closely following the Windows events.
+- The Azure Activity Log entry did not include the script body or independently link its operation/correlation ID to `script65.ps1`; exact request-to-script linkage and human operator intent are not established by that record alone.
+- Case status was subsequently shown as Closed. The alert's post-update classification/determination was not independently captured in the evidence reviewed for this report.
+- A separate 4104 record (EventRecordId 1769) containing `$global:?` was not attributed to the test.
+
+### CASE-32
+
+The case overview showed one alert, no displayed related assets or evidence, and case closure notes stating that the incident was automatically resolved after all alerts were resolved. The user confirmed closing CASE-32 as Security testing. The underlying alert details, related EventRecordIds, matching script-block evidence and alert-level classification/determination were not supplied for this documentation update. CASE-32 is therefore recorded as a closed case, not as independently reproduced event-level validation.
+
+### Repeat-alert observation
+
+DET-03 generated separate cases 29, 30, 31 and 32 for the local group enumeration detection. This demonstrates repeated alert/incident creation during the lab's testing period. The available evidence does not establish whether every case represents a distinct manual execution or whether the rule's scheduling, overlapping lookback and alert grouping contributed to repeat creation. Review the live analytics rule schedule, query lookback, event grouping and incident creation behavior before making tuning changes. Do not infer that closing one case suppresses future alerts.
