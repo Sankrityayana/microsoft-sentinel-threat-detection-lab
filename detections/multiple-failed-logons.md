@@ -113,8 +113,8 @@ The observed events included:
 | Field | Observed value |
 |---|---|
 | Event ID | 4625 |
-| Computer | `windows-lab-vm` |
-| Test account | `SOC_Lab_InvalidUser_9281` |
+| Computer | `SOC-WIN-01` |
+| Test account | `<CONTROLLED_TEST_ACCOUNT>` |
 | Failed attempts | 7 |
 | Source IP | `::1` |
 | Logon type | 3 |
