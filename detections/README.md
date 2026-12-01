@@ -24,7 +24,7 @@ The detections use Windows Security telemetry collected from the monitored Windo
 
 ## Common Configuration
 
-The scheduled rules use a five-minute execution frequency in the recorded configuration. DET-01 now uses a rolling five-minute query over a 15-minute evaluation horizon. Its Sentinel lookup period must be set to 15 minutes in the portal and verified after saving. The repository update does not itself change the live analytics-rule configuration. DET-02's revised multiline extraction and multi-indicator query must also be copied into the live Sentinel analytics rule and validated there; that portal update has not been confirmed.
+The scheduled rules use a five-minute execution frequency in the recorded configuration. DET-01 now uses a rolling five-minute query over a 15-minute evaluation horizon. The user reported saving the revised query and 15-minute lookup setting in Sentinel on 2026-12-01; the Active rules page subsequently showed DET-01 Enabled and updated on 2026-12-01. The exact persisted lookup value and successful rule execution still require verification. DET-02's revised multiline extraction and multi-indicator query must also be copied into the live Sentinel analytics rule and validated there; that portal update has not been confirmed.
 - Alert threshold: Greater than zero
 - Event grouping: Group all events into a single alert
 - Incident creation: Enabled
@@ -42,6 +42,6 @@ The corresponding incident investigations are documented separately in the `inve
 
 ## Important
 
-DET-01's fixed-bin weakness was reproduced with synthetic events and corrected in the repository query using a rolling five-minute window. The real 90-day Event ID 4625 search returned no qualifying five-event cluster. The available ingestion-delay sample contained only two events, so it is insufficient to establish a stable delay baseline. Portal configuration, query performance and repeat-alert suppression still require live verification.
+DET-01's fixed-bin weakness was reproduced with synthetic events and corrected in the repository query using a rolling five-minute window. The real 90-day Event ID 4625 search returned no qualifying five-event cluster. The available ingestion-delay sample contained only two events, so it is insufficient to establish a stable delay baseline. The rule remains Enabled after the portal save. Successful scheduled execution, query performance and repeat-alert suppression still require live verification.
 
 These detections demonstrate basic SIEM detection engineering. They are not production-ready rules and require tuning, broader testing and false-positive evaluation before deployment in an enterprise environment.
