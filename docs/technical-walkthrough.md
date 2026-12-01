@@ -13,7 +13,7 @@ It is a single-endpoint learning environment. The controlled tests validate sele
 3. The associated DCR defines the collection configuration and Log Analytics destination.
 4. Events arrive in the workspace's `SecurityEvent` table.
 5. Microsoft Sentinel uses the workspace data for hunting and scheduled analytics.
-6. Three scheduled rules generate alerts and incidents from controlled test activity.
+6. Three scheduled rules evaluate selected patterns. Depending on rule configuration and a matching event pattern, they can create alerts and incidents.
 7. The analyst retrieves underlying events, correlates them with the test, records classification/determination and tracks workflow status.
 
 ## 2. Telemetry and Collection
@@ -29,9 +29,9 @@ The Windows Security event IDs in the KQL library are events examined during the
 ### DET-01 — Multiple Failed Logons
 
 - Source: Event ID 4625 in `SecurityEvent`.
-- Logic: Count failures by computer, account and five-minute bin; return groups with at least five failures.
-- Test: Seven intentionally failed authentication attempts.
-- Outcome: Alert and incident generated; controlled activity classified as Informational / expected activity, determination Security testing.
+- Logic: Evaluate event-anchored rolling five-minute windows over a 15-minute evaluation horizon; require at least five failures for the same computer and target account. The query returns one qualifying window per computer/account per run.
+- Test: The historical CASE-14 notes record seven intentionally failed authentication attempts, but the original raw records are no longer available. A later controlled test produced five Event ID 4625 records within 8.042 seconds; the revised query returned the expected five-event result.
+- Outcome: The revised query is validated against real controlled telemetry. A successful scheduled-rule alert/incident from this newer test, exact persisted lookup setting and repeat-alert behaviour remain pending.
 - MITRE mapping: T1110.001 — Password Guessing (relevant behavior).
 
 ### DET-02 — Suspicious PowerShell Activity
@@ -39,7 +39,7 @@ The Windows Security event IDs in the KQL library are events examined during the
 - Source: Event ID 4104 in `SecurityEvent`.
 - Logic: Extract ScriptBlockText and match selected strings including `FromBase64String`, `DownloadString`, `EncodedCommand`, `Net.WebClient` and `Start-BitsTransfer`.
 - Test: Benign Base64 decoding of the value `SGVsbG8=`, producing `Hello`.
-- Outcome: Event 4104 and matching indicator confirmed; incident generated. Alert classification was Informational / expected activity and alert activity history recorded Security testing. A closing note was submitted and CASE-28 was verified Closed in the Defender Cases list on 2026-11-26.
+- Outcome: Event 4104 and the FromBase64String indicator were confirmed in the controlled test. A 30-day query returned two matching controlled records. The revised repository query supports multiple indicator matches and multiline extraction, but synchronization to the live analytics rule and broader indicator testing remain pending. CASE-28 was verified Closed; its alert-level classification and determination were recorded separately.
 - MITRE mapping: T1059.001 — PowerShell (behavior monitored, not proof of malicious execution).
 
 ### DET-03 — Suspicious Local Group Enumeration
@@ -47,7 +47,7 @@ The Windows Security event IDs in the KQL library are events examined during the
 - Source: Event ID 4799 in `SecurityEvent`.
 - Logic: Extract caller process and target group; filter PowerShell processes and selected privileged local groups.
 - Test: `Get-LocalGroupMember -Group "Administrators"`.
-- Outcome: Two matching 4799 records; incident generated and closed as expected security testing activity.
+- Outcome: CASE-29, CASE-30 and CASE-31 each document two Event ID 4799 records correlated with Event ID 4104 script-block evidence. CASE-32 has a closure record but no event-level evidence in the current report. DET-03 incident grouping settings were updated, but entity mapping and actual follow-up grouping behaviour remain unverified.
 - MITRE mapping: T1069.001 — Permission Groups Discovery: Local Groups.
 
 ## 4. Hunting Query Library
@@ -75,9 +75,10 @@ For each alert, explain:
 - The distinction between alert classification, determination and case workflow status.
 
 Recorded cases:
-- CASE-14 — Multiple Failed Logons; Resolved.
-- CASE-28 — Suspicious PowerShell; Closed (verified 2026-11-26). Alert-level classification and determination were verified separately.
-- CASE-29 — Local Group Enumeration; Closed.
+- CASE-14 — Multiple Failed Logons; case Closed and alert Resolved. The seven-event count is supported by historical notes, not currently retrievable raw events.
+- CASE-28 — Suspicious PowerShell; Closed. Alert-level classification and determination were recorded separately.
+- CASE-29, CASE-30 and CASE-31 — Local Group Enumeration; Closed with event-level correlation documented.
+- CASE-32 — Local Group Enumeration; Closed, but event-level evidence and alert-level classification/determination remain incomplete.
 
 Cloud incident identifiers are omitted from this public walkthrough.
 
