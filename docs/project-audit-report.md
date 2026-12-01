@@ -1,0 +1,213 @@
+# Project Audit and Technical Report
+
+**Project:** Microsoft Sentinel Threat Detection & Incident Investigation Lab  
+**Audit date:** 1 December 2026  
+**Repository branch reviewed:** `main`  
+**Review type:** Documentation, detection logic, validation evidence, incident records, public-content hygiene and project-readiness audit
+
+## 1. Executive Summary
+
+The repository documents a functioning single-endpoint Microsoft Sentinel lab covering Windows telemetry collection, eight KQL hunting queries, three scheduled analytics detections and controlled incident investigations. The project demonstrates the core SOC workflow from event generation through collection, query, alerting and analyst disposition.
+
+**Overall assessment: substantially implemented; evidence and live-rule validation remain incomplete.**
+
+The strongest demonstrated outcomes are:
+- Windows Security and PowerShell Script Block telemetry ingested into Log Analytics.
+- Eight exploratory KQL queries executed and documented.
+- Three scheduled analytics rules implemented and exercised through controlled tests.
+- DET-01 rolling-window query returned the expected five-event cluster from actual ingested Event ID 4625 telemetry.
+- DET-02 matched controlled PowerShell Base64 decoding activity.
+- DET-03 produced repeated controlled local-group enumeration alerts, with event-level correlation documented for CASE-29, CASE-30 and CASE-31.
+- Four case records are documented: CASE-14, CASE-28, CASE-29, CASE-30, CASE-31 and CASE-32. (Six case records in total.)
+
+The project is **not** a production SOC deployment, comprehensive attack simulation, complete forensic investigation, or fully screenshot-evidenced portfolio project. Several live-rule outcomes and evidence captures remain outstanding.
+
+## 2. Audit Scope and Method
+
+This review examined the current repository content for:
+- Root project overview and architecture.
+- KQL library and validation matrix.
+- Three detection documents.
+- Investigation index and six case reports.
+- Screenshot evidence register.
+- Limitations and prior repository-review documentation.
+- Consistency between documented claims, case evidence and known live portal checks reported during the project.
+
+The GitHub files were fetched from the repository's default branch. This audit did not independently access the Azure subscription, rerun KQL, inspect the live Defender portal, execute the Windows test scripts, perform a full Git-history review, or run a dedicated secret scanner. Live configuration statements below are labelled as user-confirmed or previously recorded rather than independently reverified by this repository review.
+
+## 3. Architecture and Implementation
+
+The documented data path is:
+
+`Windows Server VM → Windows Security / PowerShell Operational logs → Azure Monitor Agent → Data Collection Rule → Log Analytics → Microsoft Sentinel → KQL / scheduled analytics → alerts and incidents`
+
+The repository describes:
+- A single Windows Server 2022 Azure VM as the telemetry source.
+- Azure Monitor Agent and a Data Collection Rule for event collection.
+- A Log Analytics workspace monitored by Microsoft Sentinel.
+- Windows Security event collection and PowerShell Script Block Logging (Event ID 4104).
+- KQL hunting and scheduled analytics rules.
+- Manual incident triage, investigation, classification and closure.
+
+A prior live portal review dated 26 November 2026 recorded AMA health, DCR configuration, VM association and recent SecurityEvent ingestion. Those checks are historical snapshots, not a guarantee that the Azure configuration remains unchanged today.
+
+## 4. KQL Hunting Library
+
+Eight query documents are present and indexed:
+
+| ID | Query | Main event |
+|---|---|---:|
+| KQL-01 | Process Execution Analysis | 4688 |
+| KQL-02 | Failed Logon Analysis | 4625 |
+| KQL-03 | PowerShell Script Activity Analysis | 4104 |
+| KQL-04 | Local Account and Group Enumeration | 4798, 4799 |
+| KQL-05 | Privileged Group Enumeration | 4799 |
+| KQL-06 | Successful Logon Analysis | 4624 |
+| KQL-07 | Privileged Service Activity | 4673 |
+| KQL-08 | Scheduled Task Modification | 4702 |
+
+The validation matrix records executions and observed result counts for each query. KQL-08 received selected event-level investigation across nine scheduled-task groups; process attribution and binary-integrity validation remain incomplete.
+
+**Audit conclusion:** the repository supports the claim that eight exploratory/investigative queries were developed and executed. It does not support describing all eight as independently validated production detections.
+
+## 5. Detection Engineering Audit
+
+### DET-01 — Multiple Failed Logons
+
+- Data source: Event ID 4625.
+- Original historical test: seven failed logons recorded in CASE-14 analyst history; original raw events are no longer retrievable in the current Log Analytics/Related events view.
+- Query engineering: fixed-bin boundary weakness was reproduced with a synthetic test. A rolling-window query was then implemented.
+- Live controlled validation: five Event ID 4625 records were ingested on 1 December 2026. The revised query returned one row with five failures, covering 8.042 seconds and preserving all five EventRecordIds.
+- Schedule: user reported saving a 15-minute lookup period with a five-minute execution frequency; the exact persisted lookup value and a successful scheduled execution remain to be verified.
+- Outstanding: scheduled-rule alert/incident generation from the new five-event test, repeat-alert/suppression behaviour and query performance.
+
+**Assessment:** query logic validated against real controlled telemetry; end-to-end scheduled analytics validation is incomplete.
+
+### DET-02 — Suspicious PowerShell Activity
+
+- Data source: Event ID 4104.
+- Controlled test: benign Base64 decoding using `FromBase64String`, producing `Hello`.
+- The revised repository query supports multiple indicator matches per event and multiline-capable extraction.
+- A 30-day validation query returned two controlled records (EventRecordIds 1649 and 1654), both matching `FromBase64String`.
+- Other configured indicator types and script-block formats have not been validated.
+- The revised repository query has not yet been confirmed as synchronized to the live Sentinel analytics rule.
+
+**Assessment:** controlled positive test and repository query improvements documented; live-rule synchronization and broader indicator testing remain open.
+
+### DET-03 — Suspicious Local Group Enumeration
+
+- Data source: Event ID 4799, correlated with Event ID 4104 when available.
+- Rule query filters PowerShell/pwsh caller processes and selected groups (Administrators and Remote Desktop Users).
+- CASE-29, CASE-30 and CASE-31 have matching 4104 script-block evidence and two 4799 records each. CASE-32 is currently a case-level closure record without event-level details preserved in the repository.
+- The 4799 event identifies enumeration, not membership modification. The 4104 event provides script content, not the returned group-member output.
+- Azure Run Command context in CASE-31 is closely time-correlated but does not independently prove the exact operation-to-script linkage or human operator intent.
+
+**Latest portal change, user-confirmed on 1 December 2026:** the rule remains Enabled and its Incident settings were saved and reopened for verification with:
+- Create incidents from alerts: enabled.
+- Group related alerts: enabled.
+- Grouping duration: five hours.
+- Grouping method: all entities match.
+- Re-open closed matching incidents: disabled.
+- Query schedule and lookback: five minutes / five minutes.
+- Event grouping: all query events into one alert per execution.
+- Stop running query after alert generation: disabled.
+
+This change is intended to consolidate alerts with matching entities into the same incident within the grouping window. It does not guarantee that unrelated entities will be merged, and it does not prove the next alert will actually join an existing incident.
+
+**Outstanding:** verify entity mappings (at minimum Host and Account where supported by the query), then observe a subsequent matching alert and confirm whether it joins the existing incident. Do not claim this live behaviour has been validated yet.
+
+## 6. Incident Investigation Register
+
+| Case | Detection | Evidence strength in current record | Recorded workflow status |
+|---|---|---|---|
+| CASE-14 | DET-01 | Historical analyst notes record seven failed logons; original raw event records unavailable | Case Closed; alert Resolved |
+| CASE-28 | DET-02 | Event ID 4104 and controlled Base64 test documented; two matching records in later validation | Closed |
+| CASE-29 | DET-03 | Two 4799 records correlated with exact 4104 script block; output separately captured | Closed |
+| CASE-30 | DET-03 | Two 4799 records correlated with exact 4104 script block; output separately captured | Alert Resolved; case Closed |
+| CASE-31 | DET-03 | Two 4799 records correlated with exact 4104 script block; separate output and closely timed Azure Run Command record | Closed |
+| CASE-32 | DET-03 | Case overview and user-reported Security testing closure; event-level details not preserved | Closed |
+
+Important distinctions:
+- CASE-14's seven-event count is supported by historical Sentinel analyst notes, not currently retrievable raw events.
+- CASE-28 alert-level classification/determination must not be confused with case-level summary metadata.
+- CASE-31's Azure Activity Log entry is temporal/account context, not proof of the exact script body or operator intent.
+- CASE-32 is not a complete technical investigation report until its alert details and underlying events are documented.
+- Classification, determination, alert status and case status are separate fields.
+
+## 7. Evidence and Screenshot Audit
+
+The screenshot register lists five committed screenshots and many pending captures, but the register itself says the committed filename inventory must be reconciled against the repository tree before publishing exact totals.
+
+Key gaps include:
+- Data collection and ingestion screenshots.
+- Execution evidence for the eight KQL queries.
+- Configuration screenshots for all three detections.
+- Incident detail and alert classification evidence for the cases.
+- CASE-14 raw event evidence is unavailable; historical notes must remain explicitly labelled.
+- CASE-32 alert-level and event-level evidence is incomplete.
+
+A screenshot checklist item should only be marked complete after the file is committed and reviewed. A supporting screenshot does not automatically prove every step of an investigation.
+
+## 8. Public Repository Security and Privacy Review
+
+The existing repository review records targeted searches for a known subscription identifier, common credential markers, a tested private IP and a matching email string; those searches did not return matches. It also records generalisation of selected host and account labels.
+
+Limitations of that review:
+- It was not a dedicated secret scan.
+- Git history was not inspected.
+- Targeted searches cannot guarantee that no sensitive value exists elsewhere in the repository.
+- Resource identifiers, account names, hostnames, IPs, tokens and screenshots require continued review before public release.
+
+Public documentation should retain the generic host alias `SOC-WIN-01` and avoid personal account names, original host identifiers, subscription/workspace/resource IDs, incident IDs, tokens and other identifying values. Rotate any real credential that may have been committed; deleting it from the current file does not invalidate prior exposure.
+
+## 9. Documentation Consistency Findings
+
+The audit identified documentation drift that should be corrected:
+1. The root README's incident table and investigation count are stale: it lists only CASE-14, CASE-28 and CASE-29, while the repository now contains CASE-14 and CASE-28 through CASE-32.
+2. The root README's claim that all three controlled incidents are closed is outdated/incomplete in scope; there are six case records, and their evidence depth varies.
+3. The investigation index contains literal escaped newline sequences in table rows; these should be normal Markdown rows.
+4. DET-03's latest incident-grouping configuration should be reflected in its detection document and validation matrix after the portal save has been verified (the current user report confirms it).
+5. Entity mapping and live incident-grouping behaviour remain unverified and must not be described as completed.
+6. The screenshot register is a capture plan, not a verified complete screenshot inventory.
+
+## 10. Priority Remediation Plan
+
+### P0 — Before claiming end-to-end completion
+- Verify DET-03 entity mappings in the live rule.
+- Validate a subsequent DET-03 alert joins the matching incident under the five-hour/all-entities-match configuration.
+- Verify DET-01's persisted 15-minute lookup period and successful scheduled execution; capture alert/incident evidence from the revised five-event test if still available.
+- Synchronize the revised DET-02 KQL with the live analytics rule and validate it.
+- Obtain CASE-32 alert details and event-level evidence if still available; otherwise retain its explicit case-level-only limitation.
+
+### P1 — Before portfolio/public release
+- Reconcile the screenshot checklist with the actual committed file tree.
+- Capture the remaining high-value screenshots, prioritizing architecture/ingestion, detection configurations and incident investigation evidence.
+- Correct stale README and investigation-index content.
+- Run GitHub secret scanning/push protection if available and inspect repository history for accidentally committed secrets.
+- Review screenshots and all public docs for identifying values.
+
+### P2 — Future engineering improvements
+- Test more PowerShell indicators and script-block formats.
+- Measure DET-01 ingestion delay over a larger sample and assess self-join query cost.
+- Tune DET-03 for legitimate administrative and Azure Guest Agent activity.
+- Add repeatable test scripts, test evidence and alert/incident outcome records.
+- Expand telemetry beyond one Windows endpoint and develop response playbooks only in a controlled environment.
+
+## 11. Final Project Assessment
+
+The project is a credible hands-on SIEM engineering portfolio demonstrating Azure-based Windows telemetry collection, KQL threat hunting, three scheduled detection use cases and controlled alert triage.
+
+The most defensible presentation is:
+
+> Built a Microsoft Sentinel lab using Azure Monitor Agent, Data Collection Rules and Log Analytics to collect Windows Security and PowerShell telemetry; developed and executed eight KQL hunting queries; implemented three scheduled analytics detections; validated controlled failed-logon, PowerShell and local-group-enumeration activity; and documented six case records with evidence limitations and detection improvements.
+
+Do not claim:
+- Eight production-grade detections.
+- Complete enterprise SOC operations or production readiness.
+- A successful scheduled DET-01 alert from the 1 December rolling-window test until confirmed.
+- DET-02 live-rule synchronization until verified.
+- DET-03 incident grouping success until a matching alert is observed joining an existing incident.
+- Complete technical validation of CASE-32.
+- A complete secret/history audit or complete screenshot evidence.
+
+**Overall status: Substantially implemented; remaining work is targeted live validation, evidence completion and documentation consistency—not a rebuild of the lab.**
