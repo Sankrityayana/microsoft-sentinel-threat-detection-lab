@@ -46,6 +46,25 @@ The evidence is intended to demonstrate the actual configurations, telemetry ing
 - Controlled PowerShell enumeration output
 - Incident classification and resolution
 
+### CASE-30 — Suspicious Local Group Enumeration
+
+- Event ID 4104 script-block record
+- Two correlated Event ID 4799 records
+- Separate command output
+- Alert disposition and case closure
+
+### CASE-31 — Suspicious Local Group Enumeration
+
+- Event ID 4104 script-block record
+- Two correlated Event ID 4799 records
+- Separate command output
+- Closely timed Azure Run Command Activity Log context (does not prove exact script linkage)
+
+### CASE-32 — Suspicious Local Group Enumeration
+
+- Case-level closure record only
+- Event-level and alert-level technical evidence remains incomplete
+
 ## 4. Screenshot Directory
 
 Screenshots will be organized under:
@@ -82,7 +101,7 @@ Before publishing screenshots:
 
 ## 6. Current Evidence Status
 
-Azure infrastructure details are documented in [Azure Infrastructure Reference](../docs/azure-infrastructure/README.md), so infrastructure screenshots are not required. Five screenshots are currently committed: the analytics-rules overview, two CASE-14 screenshots, and two CASE-28 screenshots. Additional planned captures across data collection, KQL, detection configuration and incident investigations remain pending. Do not describe the screenshot evidence collection as complete until each planned item has been captured, committed and reviewed.
+Azure infrastructure details are documented in [Azure Infrastructure Reference](../docs/azure-infrastructure/README.md), so infrastructure screenshots are not required. The screenshot register is a planned capture list and must be reconciled against the repository tree before publishing an exact count. The currently committed screenshot files are listed in the [screenshot evidence index](screenshots/README.md). Additional planned captures across data collection, KQL, detection configuration and incident investigations remain pending. Do not describe the screenshot evidence collection as complete until each planned item has been captured, committed and reviewed.
 
 ## 7. Evidence Integrity
 
