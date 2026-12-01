@@ -70,6 +70,11 @@ SecurityEvent
 | Alert threshold | Greater than 0 |
 | Event grouping | Group all events into a single alert |
 | Incident creation | Enabled |
+| Related-alert grouping | Enabled (user-confirmed 2026-12-01) |
+| Grouping time frame | 5 hours |
+| Grouping method | All entities match |
+| Re-open closed matching incidents | Disabled |
+| Entity mappings | Not yet verified |
 | Severity | Medium |
 
 ## 6. Controlled Testing
