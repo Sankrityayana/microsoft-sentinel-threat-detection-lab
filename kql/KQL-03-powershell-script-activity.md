@@ -14,7 +14,7 @@ Analyze PowerShell Script Block Logging events to identify script execution acti
 | Event channel | Microsoft-Windows-PowerShell/Operational |
 | Event description | PowerShell script block logging |
 | Execution window | Last 24 hours |
-| Monitored host | `windows-lab-vm` |
+| Monitored host | `SOC-WIN-01` |
 
 ## 3. KQL Query
 
@@ -23,7 +23,7 @@ SecurityEvent
 | where TimeGenerated > ago(24h)
 | where EventID == 4104
 | extend ScriptBlockText = extract(
-    '<Data Name="ScriptBlockText">([^<]*)</Data>',
+    @"(?s)<Data Name=""ScriptBlockText"">(.*?)</Data>",
     1,
     EventData
 )
