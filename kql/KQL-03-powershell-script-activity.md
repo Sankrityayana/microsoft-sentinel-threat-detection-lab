@@ -110,9 +110,11 @@ A high volume of PowerShell activity does not independently indicate malicious b
 
 **Execution status:** Executed successfully.
 
-**Observed output:** 727 Event ID 4104 records during the queried period.
+**Historical observed output:** An earlier execution returned 727 Event ID 4104 records during the queried period. This count predates the multiline-capable extraction update and has not yet been reproduced with the revised query.
 
-**Interpretation:** PowerShell telemetry ingestion and query extraction were confirmed. The sampled activity provided an initial baseline; full event-level review remains necessary for definitive classification.
+**Extraction validation:** The revised multiline-capable extraction was tested separately against two controlled Event ID 4104 records (EventRecordIds 1649 and 1654); both returned the expected script text. A fresh 24-hour execution is still required to confirm the revised query's full-window result count.
+
+**Interpretation:** PowerShell telemetry ingestion is confirmed. The sampled activity provided an initial baseline; full event-level review remains necessary for definitive classification.
 
 ---
 
