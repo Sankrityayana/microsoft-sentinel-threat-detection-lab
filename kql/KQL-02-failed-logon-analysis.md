@@ -13,7 +13,7 @@ Analyze failed Windows authentication attempts to identify unsuccessful login ac
 | Windows Event ID | 4625 |
 | Event description | An account failed to log on |
 | Execution window | Last 24 hours |
-| Monitored host | `windows-lab-vm` |
+| Monitored host | `SOC-WIN-01` |
 
 ## 3. KQL Query
 
@@ -75,7 +75,7 @@ The resulting Windows Security event contained:
 |---|---|
 | Event ID | 4625 |
 | Computer | `windows-lab-vm` |
-| Account | `windows-lab-vm\lab-user` |
+| Account | `<GENERALised_TEST_ACCOUNT>` |
 | IP address | `::1` |
 | Logon type | 3 |
 | Activity | An account failed to log on |
