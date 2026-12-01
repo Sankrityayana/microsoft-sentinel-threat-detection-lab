@@ -1,246 +1,186 @@
 
 # Microsoft Sentinel Threat Detection & Incident Investigation Lab
 
-<p align="center">
-  <strong>Hands-on SIEM Engineering | Windows Security Monitoring | KQL Threat Hunting | Detection Engineering | Incident Investigation</strong>
-</p>
+<p align="center"><strong>A hands-on Security Operations (SOC) learning project</strong></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Microsoft%20Sentinel-SIEM-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Microsoft Sentinel">
-  <img src="https://img.shields.io/badge/Azure-Cloud%20Infrastructure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Azure">
+  <img src="https://img.shields.io/badge/Azure-Cloud%20Security-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Azure">
   <img src="https://img.shields.io/badge/KQL-Threat%20Hunting-512BD4?style=for-the-badge" alt="KQL">
-  <img src="https://img.shields.io/badge/Windows%20Server-2022-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Server">
+  <img src="https://img.shields.io/badge/Windows-Security%20Telemetry-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
 </p>
 
-## Project Overview
+## Start here
 
-This project implements a hands-on Security Information and Event Management (SIEM) lab using Microsoft Sentinel and Microsoft Azure.
+**In one sentence:** This project collects Windows security logs in Microsoft Sentinel, searches those logs for suspicious behaviour, creates alerts from selected patterns, and documents how an analyst investigates those alerts.
 
-The objective was to build a working security monitoring environment, collect Windows security telemetry, develop Kusto Query Language (KQL) threat-hunting queries, implement scheduled analytics detections and investigate the resulting security incidents.
+- **New to cybersecurity?** Start with [What this project does](docs/project-brief.md) and the [glossary](docs/glossary.md).
+- **Recruiters and hiring teams:** Read the [one-page project brief](docs/project-brief.md), then the [technical walkthrough](docs/technical-walkthrough.md).
+- **SOC analysts and engineers:** Review the [detection library](detections/README.md), [KQL library](kql/README.md), [validation matrix](docs/validation-matrix.md) and [case reports](investigations/README.md).
+- **Want to reproduce the lab?** Follow the [environment prerequisites](docs/environment-and-prerequisites.md), [deployment guide](docs/deployment-guide.md) and [data collection guide](docs/data-collection-and-ingestion.md).
 
-The lab uses a Windows Server virtual machine as its telemetry source. Azure Monitor Agent collects configured Windows events through a Data Collection Rule and forwards them to a dedicated Azure Log Analytics workspace monitored by Microsoft Sentinel.
+> **Project status:** A working, controlled, single-Windows-endpoint SIEM lab with three scheduled analytics detections, eight exploratory KQL hunting queries and six documented case records. Some end-to-end rule checks and evidence captures remain open. This is a learning project, not a production SOC service.
 
-The project covers the complete basic monitoring workflow:
+## Why this project exists
 
-**Telemetry Generation → Data Collection → Log Ingestion → Threat Hunting → Detection → Alert Generation → Incident Investigation**
+Security teams receive large volumes of endpoint and identity events. An analyst needs to collect those events centrally, search for patterns that may matter, investigate alerts and decide what the available evidence actually supports.
 
-## Project Objectives
+This lab demonstrates that workflow using Microsoft Azure and Microsoft Sentinel. It focuses on practical SOC tasks rather than claiming to detect every attack.
 
-- Build a cloud-based Windows security monitoring environment.
-- Configure Azure Monitor Agent and Data Collection Rules.
-- Collect and analyze Windows Security events.
-- Enable PowerShell Script Block Logging.
-- Develop and execute KQL threat-hunting queries.
-- Implement scheduled analytics detection rules.
-- Map detection behavior to MITRE ATT&CK.
-- Generate and investigate controlled security incidents.
-- Document findings, limitations and detection improvements.
+## What happens in the lab?
 
-## Architecture
-
-```mermaid
+\`\`\`mermaid
 flowchart TD
-    VM["Windows Server 2022 VM"]
-    SEC["Windows Security Events"]
-    PS["PowerShell Script Block Logging"]
-    AMA["Azure Monitor Agent"]
-    DCR["Data Collection Rule"]
-    LAW["Azure Log Analytics Workspace"]
-    SENT["Microsoft Sentinel"]
-    HUNT["KQL Threat Hunting"]
-    RULES["Scheduled Analytics Rules"]
-    ALERT["Alerts and Incidents"]
-    CASE["Investigation and Classification"]
+    A["Windows Server lab endpoint"] --> B["Windows Security and PowerShell logs"]
+    B --> C["Azure Monitor Agent"]
+    D["Data Collection Rule"] -. "defines what to collect and where to send it" .-> C
+    C --> E["Azure Log Analytics workspace"]
+    E --> F["Microsoft Sentinel"]
+    F --> G["KQL threat hunting"]
+    F --> H["Scheduled analytics detections"]
+    H --> I["Alerts and incidents"]
+    I --> J["Analyst investigation and disposition"]
+\`\`\`
 
-    VM --> SEC
-    VM --> PS
-    SEC --> AMA
-    PS --> AMA
-    DCR -. "defines collection and destination" .-> AMA
-    AMA --> LAW
-    LAW --> SENT
-    SENT --> HUNT
-    SENT --> RULES
-    RULES --> ALERT
-    ALERT --> CASE
-```
+In plain language:
 
-## Technology Stack
+1. Windows records security-relevant activity, such as logons, process creation and PowerShell script execution.
+2. Azure Monitor Agent forwards configured events to the Log Analytics workspace. A Data Collection Rule controls the collection scope and destination.
+3. Microsoft Sentinel uses the workspace data for threat hunting and scheduled detection rules.
+4. A matching rule can create an alert and, where configured, an incident.
+5. The analyst reviews the alert, checks the underlying events and related context, records a disposition and closes or escalates the case.
 
-| Technology | Role |
-|---|---|
-| Microsoft Azure | Cloud infrastructure |
-| Microsoft Sentinel | SIEM and security monitoring |
-| Azure Log Analytics | Centralized log storage and querying |
-| Azure Monitor Agent | Windows telemetry collection |
-| Data Collection Rules | Event collection configuration |
-| Windows Server 2022 | Monitored endpoint |
-| Windows Security Logs | Authentication, process and security events |
-| PowerShell | Controlled testing and script logging |
-| Kusto Query Language | Threat hunting and detection logic |
-| MITRE ATT&CK | Detection behavior mapping |
-| GitHub | Source control and technical documentation |
+See [System Architecture](docs/architecture.md) for the technical view.
 
-## Implementation Highlights
+## What was built
 
-### 1. Infrastructure and Telemetry
+### Platform and telemetry
 
-- Deployed a Windows Server 2022 Azure virtual machine.
-- Configured a Log Analytics workspace.
-- Enabled Microsoft Sentinel.
-- Installed and verified Azure Monitor Agent.
-- Created and associated a Data Collection Rule.
-- Configured Windows Security event collection.
-- Enabled PowerShell Script Block Logging for Event ID 4104.
-- Verified telemetry ingestion into the `SecurityEvent` table.
+- Azure-hosted Windows Server 2022 lab endpoint.
+- Azure Log Analytics workspace with Microsoft Sentinel enabled.
+- Azure Monitor Agent and Data Collection Rule.
+- Windows Security event collection.
+- PowerShell Script Block Logging (Event ID 4104).
+- Centralized event analysis in the SecurityEvent table.
 
-### 2. KQL Threat Hunting
+### Eight KQL hunting queries
 
-Eight queries were executed and their results inspected.
+| ID | What it helps examine | Windows event |
+|---|---|---:|
+| KQL-01 | Process creation and parent/child process context | 4688 |
+| KQL-02 | Failed logon activity | 4625 |
+| KQL-03 | PowerShell script-block activity | 4104 |
+| KQL-04 | Local account and group enumeration | 4798, 4799 |
+| KQL-05 | Privileged local-group enumeration | 4799 |
+| KQL-06 | Successful logons | 4624 |
+| KQL-07 | Sensitive privilege use | 4673 |
+| KQL-08 | Scheduled-task modification | 4702 |
 
-| ID | Query | Event IDs |
+These are **hunting and investigation queries**, not eight independently validated production detections. See the [KQL library](kql/README.md).
+
+### Three scheduled analytics detections
+
+| ID | Detection | Signal | Current validation summary |
+|---|---|---|---|
+| DET-01 | Multiple Failed Logons | Five or more Event ID 4625 failures within a five-minute rolling window | Revised query returned the expected five-event cluster from controlled ingested telemetry. Successful scheduled-rule alert generation from that test remains pending. |
+| DET-02 | Suspicious PowerShell Activity | Selected indicators in Event ID 4104 script-block text | Controlled Base64-decoding test matched. Revised repository query still needs synchronization and validation in the live rule. |
+| DET-03 | Suspicious Local Group Enumeration | PowerShell-associated Event ID 4799 for selected local groups | Repeated controlled cases have event-level evidence in CASE-29, CASE-30 and CASE-31. Entity mapping and the newly configured incident-grouping behaviour still need validation. |
+
+All three rules have been enabled in the lab. The validation status above intentionally distinguishes query-level evidence from successful scheduled-rule execution and incident behaviour. Read the [detection documentation](detections/README.md) and [validation matrix](docs/validation-matrix.md).
+
+### Six documented case records
+
+| Case | Detection | What the public record supports |
 |---|---|---|
-| KQL-01 | Process Execution Analysis | 4688 |
-| KQL-02 | Failed Logon Analysis | 4625 |
-| KQL-03 | PowerShell Script Activity Analysis | 4104 |
-| KQL-04 | Local Account and Group Enumeration | 4798, 4799 |
-| KQL-05 | Privileged Group Enumeration | 4799 |
-| KQL-06 | Successful Logon Analysis | 4624 |
-| KQL-07 | Privileged Service Activity | 4673 |
-| KQL-08 | Scheduled Task Modification | 4702 |
+| CASE-14 | DET-01 | Historical alert notes record seven controlled failed logons; original raw events are no longer available. |
+| CASE-28 | DET-02 | Controlled PowerShell Base64-decoding activity matched Event ID 4104 indicators. |
+| CASE-29 | DET-03 | Script-block and two local-group enumeration events strongly corroborate a controlled test. |
+| CASE-30 | DET-03 | Script-block and two enumeration events corroborate a controlled test; alert disposition was recorded. |
+| CASE-31 | DET-03 | Script-block and two enumeration events corroborate the test; Azure Run Command context is time-correlated but does not prove exact script linkage. |
+| CASE-32 | DET-03 | Case closure is recorded; underlying event-level evidence and alert-level classification are incomplete. |
 
-[Explore the KQL library](kql/README.md)
+The cases are **controlled lab investigations**, not confirmed real-world attacks or compromises. Case status, alert status, classification and determination are separate fields. See the [investigation index](investigations/README.md).
 
-### 3. Detection Engineering
+## Technology used
 
-Three scheduled analytics detections were implemented.
-
-| ID | Detection | Event ID | Severity |
-|---|---|---:|---|
-| DET-01 | Multiple Failed Logons | 4625 | Medium |
-| DET-02 | Suspicious PowerShell Activity | 4104 | Medium |
-| DET-03 | Suspicious Local Group Enumeration | 4799 | Medium |
-
-All three rules use a five-minute execution frequency in the recorded configuration. DET-02 and DET-03 have a five-minute lookup period. DET-01's revised rolling-window query and 15-minute lookup setting were reported saved in Sentinel on 2026-12-01; the Active rules page confirmed the rule remains Enabled. Exact persisted lookup value and successful execution still require verification.
-
-All three detections generated alerts and associated Sentinel incidents during controlled testing.
-
-[Explore detection documentation](detections/README.md)
-
-### 4. Incident Investigation
-
-Three Sentinel alerts were generated and investigated in the Defender Cases experience. Case labels are used here instead of cloud incident identifiers.
-
-| Case | Detection | Current Status |
-|---|---|---|
-| CASE-14 | Multiple Failed Logons | Case Closed; alert Resolved |
-| CASE-28 | Suspicious PowerShell Activity | Closed |
-| CASE-29 | Suspicious Local Group Enumeration | Closed |
-| CASE-30 | Suspicious Local Group Enumeration | Case Closed; alert Resolved |
-| CASE-31 | Suspicious Local Group Enumeration | Closed |
-| CASE-32 | Suspicious Local Group Enumeration | Closed; event-level evidence incomplete |
-
-CASE-14, CASE-28, CASE-29 and CASE-30 have documented alert-level expected-testing dispositions. CASE-31 is documented as Closed, but its alert-level classification/determination was not preserved. CASE-32 is Closed following the user's Security testing closure decision, but its alert-level classification and event evidence are incomplete. Alert status and case status are distinct workflow fields.
-
-The incidents demonstrate that detection alerts require investigation and contextual analysis rather than automatic assumptions of compromise.
-
-[Explore investigation reports](investigations/README.md)
-
-## Controlled Testing
-
-The lab used controlled activity to validate telemetry collection and detection behavior.
-
-Examples include:
-
-- Repeated failed authentication attempts using an intentionally incorrect password.
-- Benign PowerShell Base64 decoding using `FromBase64String`.
-- Local Administrators group enumeration using `Get-LocalGroupMember`.
-
-These tests generated the corresponding Windows events and allowed the analytics rules to be evaluated.
-
-**Important:** These were controlled lab tests, not actual attacks or evidence of a compromised system.
-
-## Repository Navigation
-
-| Directory | Contents |
+| Technology | Purpose |
 |---|---|
-| [`docs/`](docs/README.md) | Architecture, environment, deployment, telemetry and methodology |
-| [`kql/`](kql/README.md) | Eight KQL threat-hunting query documents |
-| [`detections/`](detections/README.md) | Three scheduled analytics detection documents |
-| [`investigations/`](investigations/README.md) | Six incident/case records |
-| [`evidence/`](evidence/README.md) | Evidence index and screenshot collection guide |
+| Microsoft Azure | Hosts the lab infrastructure |
+| Microsoft Sentinel | SIEM platform for analytics, alerts and incidents |
+| Azure Log Analytics | Central log workspace and KQL query engine |
+| Azure Monitor Agent | Collects endpoint telemetry |
+| Data Collection Rules | Define which events are collected and their destination |
+| Windows Server 2022 | Monitored lab endpoint |
+| Windows Security Event Log | Records authentication and system security activity |
+| PowerShell | Controlled test activity and script-block telemetry |
+| Kusto Query Language (KQL) | Searches, filters, correlates and summarizes events |
+| MITRE ATT&CK | Describes the adversary behaviour a detection is intended to identify |
+| Git and GitHub | Version control and project documentation |
 
-## Key Learning Outcomes
+## What this demonstrates
 
-This implementation provided hands-on experience with:
+- Building and documenting a cloud-hosted SIEM lab.
+- Collecting and validating Windows security telemetry.
+- Writing KQL for threat hunting and detection.
+- Understanding the difference between a query result, an alert and an incident.
+- Correlating Windows events and PowerShell script-block records.
+- Testing detections with controlled benign activity.
+- Investigating alerts and recording evidence-based conclusions.
+- Identifying false-positive sources and explaining technical limitations.
 
-- Cloud-based SIEM deployment.
-- Windows security event monitoring.
-- Azure Monitor Agent and DCR configuration.
-- PowerShell Script Block Logging.
-- KQL query development and analysis.
-- Scheduled detection engineering.
-- MITRE ATT&CK mapping.
-- Alert triage and incident investigation.
-- Evidence-based security analysis.
-- False-positive awareness and detection limitations.
+## Security and privacy
 
-## Security Considerations
+Public documentation uses the generic endpoint name SOC-WIN-01. Personal account names, original host labels and cloud resource identifiers are intentionally excluded. Never publish credentials, access tokens, subscription IDs, workspace IDs or unredacted portal screenshots.
 
-- The VM was deployed without a public IP address.
-- No inbound ports were exposed to the internet.
-- System-assigned managed identity was enabled.
-- Public documentation uses generalized Azure resource labels; credentials, subscription identifiers and sensitive workspace details must not be published.
-- Controlled test activity was performed within the lab environment.
+The lab VM was documented as having no directly assigned public IP and no custom inbound NSG allow rules in the reviewed configuration. Infrastructure state can change; consult the dated validation notes rather than assuming the current Azure state.
 
-## Limitations
+## Known limitations
 
-- Single Windows Server endpoint.
-- Limited Windows event collection scope.
-- Three scheduled analytics detections.
-- Limited controlled testing scenarios.
-- No automated incident response or remediation.
-- No multi-endpoint enterprise monitoring.
-- Some exploratory queries require deeper event-level investigation.
+- One Windows Server endpoint; no multi-endpoint enterprise coverage.
+- Three scheduled detections and a limited set of controlled positive tests.
+- DET-01's query-level validation is stronger than its current scheduled-rule validation.
+- DET-02's revised repository query has not yet been synchronized to the live rule.
+- DET-03's entity mapping and incident grouping behaviour remain to be tested.
+- CASE-14's original raw event records are unavailable; CASE-32 lacks event-level evidence in the report.
+- Screenshot inventory and repository-history secret scanning are not yet complete.
+- No automated containment, remediation or SOAR workflow is implemented.
+- No production false-positive rate, detection efficacy benchmark or service-level objective has been measured.
 
-This is a learning and demonstration environment, not a production enterprise SOC deployment.
+These are explicit project boundaries, not hidden claims. See [Limitations and Future Work](docs/limitations-and-future-work.md) and the [Project Audit Report](docs/project-audit-report.md).
 
-[Read the full limitations and future roadmap](docs/limitations-and-future-work.md).
+## Repository map
 
-[Review the validation and evidence matrix](docs/validation-matrix.md) for recorded test outcomes and outstanding work.
+| Location | Audience / purpose |
+|---|---|
+| [docs/project-brief.md](docs/project-brief.md) | Recruiter-friendly explanation and project facts |
+| [docs/glossary.md](docs/glossary.md) | Beginner-friendly cybersecurity and Azure terms |
+| [docs/technical-walkthrough.md](docs/technical-walkthrough.md) | End-to-end explanation and interview guide |
+| [docs/](docs/README.md) | Architecture, setup, methodology, audit and limitations |
+| [kql/](kql/README.md) | Eight hunting queries with explanations |
+| [detections/](detections/README.md) | Three scheduled analytics detections |
+| [investigations/](investigations/README.md) | Six case reports |
+| [evidence/](evidence/README.md) | Evidence register and screenshot standards |
 
-[Read the technical walkthrough](docs/technical-walkthrough.md) for an end-to-end explanation and interview guide.
+## Reproduction path
 
-[Read the repository review report](docs/repository-review.md) for the earlier repository review, and the [project audit and technical report](docs/project-audit-report.md) for the consolidated audit, validation status and remaining work.
+1. Read [Environment and Prerequisites](docs/environment-and-prerequisites.md).
+2. Follow the [Azure Deployment Guide](docs/deployment-guide.md).
+3. Configure collection using [Data Collection and Ingestion](docs/data-collection-and-ingestion.md).
+4. Run and understand the [KQL hunting queries](kql/README.md).
+5. Review the [detection engineering guide](docs/detection-engineering.md).
+6. Perform only safe, controlled tests in an isolated lab.
+7. Compare results with the [validation matrix](docs/validation-matrix.md).
+8. Document findings using the [investigation methodology](docs/investigation-methodology.md).
 
-## Evidence and Screenshots
+Do not run test commands on systems you do not own or have explicit authorization to assess.
 
-**Evidence status:** Five screenshots are committed: the analytics-rules overview, two CASE-14 screenshots, and two CASE-28 screenshots (PowerShell ScriptBlock test and alert list). Additional planned captures remain pending. See the [screenshot evidence index](evidence/screenshots/README.md) for item-by-item status.
+## Project classification
 
-[View the evidence index](evidence/README.md).
-
-## Future Improvements
-
-- Expand monitoring to additional Windows endpoints.
-- Introduce Linux security telemetry.
-- Develop additional authentication and persistence detections.
-- Improve detection correlation and entity mapping.
-- Integrate threat intelligence enrichment.
-- Develop Sentinel investigation playbooks.
-- Explore automation rules and Logic Apps.
-- Build security monitoring dashboards.
-- Expand detection testing and MITRE ATT&CK coverage.
-
-## Project Information
-
-**Project:** Microsoft Sentinel Threat Detection and Incident Investigation Lab
-
-**Category:** Cybersecurity | Security Operations | SIEM | Threat Detection
-
-**Environment:** Microsoft Azure
-
-**Repository:** [GitHub — Microsoft Sentinel Threat Detection Lab](https://github.com/Sankrityayana/microsoft-sentinel-threat-detection-lab)
+**Category:** Cybersecurity · Security Operations · SIEM · Threat Hunting · Detection Engineering  
+**Environment:** Microsoft Azure · Microsoft Sentinel · Windows Server 2022  
+**Scope:** Single-endpoint educational and portfolio lab  
+**Repository:** [Sankrityayana/microsoft-sentinel-threat-detection-lab](https://github.com/Sankrityayana/microsoft-sentinel-threat-detection-lab)
 
 ---
 
-*This repository documents a hands-on technical implementation and controlled security testing environment. All findings and conclusions are limited to the evidence collected in this lab.*
+*This repository records a hands-on implementation and controlled security tests. Conclusions are limited to the evidence documented here.*
