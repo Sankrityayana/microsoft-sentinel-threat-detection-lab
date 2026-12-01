@@ -28,17 +28,21 @@ The scheduled rules use a five-minute execution frequency in the recorded config
 - Alert threshold: Greater than zero
 - Event grouping: Group all events into a single alert
 - Incident creation: Enabled
+- DET-03 related-alert grouping: enabled for five hours using all-entities-match; entity mapping and actual alert grouping remain unverified
 - Severity: Medium
 
 ## Validation
 
-Each detection generated an alert and an associated Sentinel incident during controlled lab testing. Current workflow statuses:
+Controlled testing generated alerts and incident/case records, but the evidence strength and validation stage differ by detection. Six case records are currently documented:
 
-- CASE-14 — Closed; alert Resolved. Historical analyst notes record seven failed logons, while the original raw event records are currently unavailable for independent verification.
-- CASE-28 — Closed.
-- CASE-29 — Closed.
+- CASE-14 — Closed; alert Resolved. Seven failed logons are supported by historical analyst notes; original raw event records are unavailable.
+- CASE-28 — Closed; controlled PowerShell Base64-decoding activity matched Event ID 4104.
+- CASE-29 — Closed; correlated script-block and two Event ID 4799 records.
+- CASE-30 — Closed; correlated script-block and two Event ID 4799 records; alert disposition recorded.
+- CASE-31 — Closed; correlated script-block and two Event ID 4799 records; Azure Run Command context is time-correlated but exact script linkage is unproven.
+- CASE-32 — Closed; event-level details and alert-level classification/determination are not documented.
 
-The corresponding incident investigations are documented separately in the `investigations/` directory.
+The corresponding reports are indexed in the `investigations/` directory. Do not treat case closure as proof that every detection has passed end-to-end validation.
 
 ## Important
 
