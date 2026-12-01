@@ -2,6 +2,11 @@
 
 This directory contains the technical documentation for the Microsoft Sentinel Threat Detection and Incident Investigation Lab.
 
+## Start with the audience-appropriate guide
+
+- [Project Brief](project-brief.md) — short, recruiter-friendly explanation of the project, outcomes and limitations.
+- [Beginner-Friendly Glossary](glossary.md) — plain-language definitions of SIEM, SOC, KQL, Azure and investigation terms.
+
 ## Documentation Index
 
 | Document | Description |
