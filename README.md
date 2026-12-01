@@ -133,11 +133,14 @@ Three Sentinel alerts were generated and investigated in the Defender Cases expe
 
 | Case | Detection | Current Status |
 |---|---|---|
-| CASE-14 | Multiple Failed Logons | Resolved |
+| CASE-14 | Multiple Failed Logons | Case Closed; alert Resolved |
 | CASE-28 | Suspicious PowerShell Activity | Closed |
 | CASE-29 | Suspicious Local Group Enumeration | Closed |
+| CASE-30 | Suspicious Local Group Enumeration | Case Closed; alert Resolved |
+| CASE-31 | Suspicious Local Group Enumeration | Closed |
+| CASE-32 | Suspicious Local Group Enumeration | Closed; event-level evidence incomplete |
 
-For all three alerts, controlled test activity was classified as Informational, expected activity, with Security testing recorded as the determination. CASE-14's alert is Resolved; CASE-28 and CASE-29 are Closed. Alert status and case status are distinct workflow fields.
+CASE-14, CASE-28, CASE-29 and CASE-30 have documented alert-level expected-testing dispositions. CASE-31 is documented as Closed, but its alert-level classification/determination was not preserved. CASE-32 is Closed following the user's Security testing closure decision, but its alert-level classification and event evidence are incomplete. Alert status and case status are distinct workflow fields.
 
 The incidents demonstrate that detection alerts require investigation and contextual analysis rather than automatic assumptions of compromise.
 
@@ -164,7 +167,7 @@ These tests generated the corresponding Windows events and allowed the analytics
 | [`docs/`](docs/README.md) | Architecture, environment, deployment, telemetry and methodology |
 | [`kql/`](kql/README.md) | Eight KQL threat-hunting query documents |
 | [`detections/`](detections/README.md) | Three scheduled analytics detection documents |
-| [`investigations/`](investigations/README.md) | Three incident investigation reports |
+| [`investigations/`](investigations/README.md) | Six incident/case records |
 | [`evidence/`](evidence/README.md) | Evidence index and screenshot collection guide |
 
 ## Key Learning Outcomes
@@ -208,7 +211,7 @@ This is a learning and demonstration environment, not a production enterprise SO
 
 [Read the technical walkthrough](docs/technical-walkthrough.md) for an end-to-end explanation and interview guide.
 
-[Read the repository review report](docs/repository-review.md) for review scope, security checks and outstanding technical follow-up.
+[Read the repository review report](docs/repository-review.md) for the earlier repository review, and the [project audit and technical report](docs/project-audit-report.md) for the consolidated audit, validation status and remaining work.
 
 ## Evidence and Screenshots
 
