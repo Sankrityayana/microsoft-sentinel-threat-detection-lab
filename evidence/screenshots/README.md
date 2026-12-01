@@ -1,72 +1,87 @@
-# Screenshot Evidence Collection
+# Screenshot Evidence Register
 
 ## Purpose
 
-This directory stores approved visual evidence demonstrating the implementation and validation of the Microsoft Sentinel lab. Evidence may include original interface captures and user-approved genericised or AI-generated UI representations.
+This register lists screenshot files currently present in this directory and identifies important evidence still to capture. A filename proves that a file is committed; it does not prove that the screenshot is readable, correctly redacted or sufficient to support every claim. Visual review is still required before treating an item as approved evidence.
 
-The directory contains committed evidence screenshots. Each checklist item below is tracked separately; an uploaded supporting screenshot does not automatically complete an entire investigation.
+## Current repository inventory
 
-## Azure Infrastructure — documented, no screenshot required
+The latest repository tree contains **22 PNG files** in this directory. They are grouped below by filename. The README itself is not counted as an image.
 
-Azure infrastructure configuration is documented in [Azure Infrastructure Reference](../../docs/azure-infrastructure/README.md), including the VM, networking, AMA, DCR and workspace details. The four planned infrastructure screenshots have therefore been removed from this capture checklist.
+### General Sentinel configuration
 
-## 1. Data Collection
+| File | What its name indicates | Review status |
+|---|---|---|
+| [analytics-rules-overview.png](analytics-rules-overview.png) | Analytics rules overview | File committed; visual review required |
 
-| ID | Screenshot filename | What it should demonstrate | Status |
-|---|---|---|---|
-| EV-01 | `ama-extension-status.png` | AMA extension installation | Pending capture |
-| EV-02 | `dcr-data-source.png` | Windows event collection configuration | Pending capture |
-| EV-03 | `dcr-destination.png` | Workspace destination and stream | Pending capture |
-| EV-04 | `dcr-vm-association.png` | DCR association with VM | Pending capture |
-| EV-05 | `security-event-ingestion.png` | Windows Security events in Log Analytics | Pending capture |
-| EV-06 | `powershell-event-4104.png` | PowerShell Script Block Logging ingestion | Pending capture |
+### CASE-14 — Multiple Failed Logons
 
-Additional supporting evidence: `case-28-powershell-scriptblock.png` captures four Event ID 4104 records containing the controlled marker `SOC_LAB_POWERSHELL_DETECTION_TEST_2026` on `SOC-WIN-01` (24 Nov 2026). This demonstrates controlled script-block test activity; it does not independently prove alert correlation.
+| File | What its name indicates | Review status |
+|---|---|---|
+| [case-14-activities.png](case-14-activities.png) | Incident activity view | File committed; visual review required |
+| [case-14-attack-graph.png](case-14-attack-graph.png) | Incident attack graph | File committed; visual review required |
+| [case-14-event-4625-results.png](case-14-event-4625-results.png) | Event ID 4625 query results | File committed; visual review required |
 
-## 2. KQL Threat Hunting
+**Evidence caveat:** The original seven raw events associated with the historical CASE-14 test are no longer retrievable in the current Log Analytics/Related events view. The historical seven-event claim is supported by analyst notes; do not imply that the current screenshot inventory restores those original raw records.
 
-| ID | Screenshot filename | What it should demonstrate | Status |
-|---|---|---|---|
-| EV-07 | `kql-process-execution.png` | KQL-01 execution | Pending capture |
-| EV-08 | `kql-failed-logons.png` | KQL-02 execution | Pending capture |
-| EV-09 | `kql-powershell-activity.png` | KQL-03 execution | Pending capture |
-| EV-10 | `kql-account-group-enumeration.png` | KQL-04 execution | Pending capture |
-| EV-11 | `kql-privileged-group-enumeration.png` | KQL-05 execution | Pending capture |
-| EV-12 | `kql-successful-logons.png` | KQL-06 execution | Pending capture |
-| EV-13 | `kql-privileged-service-activity.png` | KQL-07 execution | Pending capture |
-| EV-14 | `kql-scheduled-task-modification.png` | KQL-08 execution | Pending capture |
+### CASE-28 — Suspicious PowerShell Activity
 
-## 3. Detection Engineering
+| File | What its name indicates | Review status |
+|---|---|---|
+| [case-28-activities.png](case-28-activities.png) | Incident activity view | File committed; visual review required |
+| [case-28-alert-list.png](case-28-alert-list.png) | Alert list | File committed; visual review required |
+| [case-28-analytics-rule-wizard.png](case-28-analytics-rule-wizard.png) | Analytics rule wizard | File committed; visual review required |
+| [case-28-investigation.png](case-28-investigation.png) | Incident investigation view | File committed; visual review required |
+| [case-28-powershell-scriptblock.png](case-28-powershell-scriptblock.png) | PowerShell Script Block test evidence | File committed; visual review required |
 
-| ID | Screenshot filename | What it should demonstrate | Status |
-|---|---|---|---|
-| EV-15 | `detection-multiple-failed-logons.png` | DET-01 configuration | Pending capture |
-| EV-16 | `detection-suspicious-powershell.png` | DET-02 configuration | Pending capture |
-| EV-17 | `detection-local-group-enumeration.png` | DET-03 configuration | Pending capture |
+The script-block screenshot is described in earlier evidence notes as containing the controlled marker and Event ID 4104 records. It supports test activity, but does not independently prove every alert-to-event correlation step.
 
-## 4. Incident Investigations
+### CASE-29 — Suspicious Local Group Enumeration
 
-| ID | Screenshot filename | What it should demonstrate | Status |
-|---|---|---|---|
-| EV-18 | `case-14-attack-graph.png`, `case-14-activities.png` | CASE-14 attack graph and activity history | Partial — 2 screenshots uploaded; alert/event evidence pending |
-| EV-19 | `case-28-investigation.png` | CASE-28 incident-detail investigation view; the case overview/alert-list is already committed separately | Pending capture |
-| EV-20 | `case-29-investigation.png` | CASE-29 incident showing Closed status | Pending capture |
-| EV-21 | `incident-classification-resolution.png` | Classification and incident workflow evidence | Pending capture |
+| File | What its name indicates | Review status |
+|---|---|---|
+| [case-29-activities.png](case-29-activities.png) | Incident activity view | File committed; visual review required |
+| [case-29-alerts.png](case-29-alerts.png) | Alert view | File committed; visual review required |
+| [case-29-classification-resolution.png](case-29-classification-resolution.png) | Classification and resolution view | File committed; visual review required |
+| [case-29-event-4799-results.png](case-29-event-4799-results.png) | Event ID 4799 query results | File committed; visual review required |
+| [case-29-investigation.png](case-29-investigation.png) | Incident investigation view | File committed; visual review required |
+| [case-29-overview.png](case-29-overview.png) | Case overview | File committed; visual review required |
+| [case-29-powershell-test.png](case-29-powershell-test.png) | Controlled PowerShell test output | File committed; visual review required |
 
-## 5. Screenshot Standards
+### KQL query screenshots
 
-- Use original Azure/Sentinel captures or user-approved genericised/AI-generated UI representations, as appropriate to the evidence item.
+| File | Query | Status |
+|---|---|---|
+| [kql-process-execution.png](kql-process-execution.png) | KQL-01 | File committed; visual review required |
+| [kql-failed-logons.png](kql-failed-logons.png) | KQL-02 | File committed; visual review required |
+| [kql-account-group-enumeration.png](kql-account-group-enumeration.png) | KQL-04 | File committed; visual review required |
+| [kql-privileged-group-enumeration.png](kql-privileged-group-enumeration.png) | KQL-05 | File committed; visual review required |
+| [kql-successful-logons.png](kql-successful-logons.png) | KQL-06 | File committed; visual review required |
+| [kql-scheduled-task-modification.png](kql-scheduled-task-modification.png) | KQL-08 | File committed; visual review required |
+
+No screenshot with an obvious KQL-03 or KQL-07 filename is present in the current tree. DET-01, DET-02 and DET-03 do not yet have individually named configuration screenshots in the current tree. The general analytics-rules overview should not be treated as proof of every individual rule setting.
+
+## Important evidence still needed
+
+| Priority | Evidence item | Why it matters |
+|---|---|---|
+| High | DET-01 live rule configuration and successful scheduled execution from the revised test | Separates query validation from scheduled-rule validation |
+| High | DET-02 updated live query and successful rule validation | Confirms the repository query and portal rule are synchronized |
+| High | DET-03 entity mappings and a subsequent alert joining an existing incident | Tests the newly saved incident-grouping configuration |
+| Medium | KQL-03 and KQL-07 query execution screenshots | Completes the visual query index |
+| Medium | CASE-30 and CASE-31 investigation screenshots | Adds visual evidence for the later case reports |
+| Medium | CASE-32 alert details and underlying event evidence, if still available | Would strengthen the case-level-only report |
+| Medium | Current AMA/DCR and event-ingestion screenshots | Provides visual support for the collection pipeline |
+
+## Screenshot handling standards
+
+- Use original Azure/Sentinel captures or approved redacted copies.
 - Keep relevant query results and configuration values readable.
-- Use the filenames listed above.
-- Avoid unnecessary browser tabs and unrelated interface elements.
-- Redact personal information, subscription identifiers, workspace identifiers and sensitive details.
-- Genericisation or UI generation is acceptable when approved by the project owner and when it preserves the documented technical meaning. Do not change technical findings, counts, timestamps, event IDs or query outcomes to misrepresent results.
-- Only mark an evidence item complete after the screenshot has been captured, added to the repository and reviewed.
+- Redact personal information, subscription IDs, workspace IDs, resource IDs, account names and other sensitive details.
+- Preserve technical meaning. Never alter event IDs, timestamps, counts, query results or outcomes to make a test appear successful.
+- Do not use a generic or recreated UI image as if it were an original portal capture.
+- Mark an item as visually reviewed only after opening the actual image and checking its contents and redactions.
 
-## 6. Evidence Status
+## Evidence interpretation
 
-**Evidence inventory:** The filename checklist below is a planned capture register, not a verified live count. Reconcile committed filenames against the repository tree before publishing totals.
-
-The CASE-28 alert-list screenshot supports the case overview and alert-list state (Closed, Medium severity, Resolved alert, Execution category). The separate EV-19 incident-detail screenshot is still pending. The PowerShell ScriptBlock marker screenshot supports the controlled Event ID 4104 test. Together they provide supporting evidence for the case, but do not independently prove every alert-to-event correlation step or replace the remaining incident-detail, alert-classification and closure-note captures.
-
-CASE-14's original seven Event ID 4625 records are not currently retrievable from Log Analytics or the alert's Related events view. The historical Sentinel alert/activity notes record seven failed logons on `SOC-WIN-01`; the case report distinguishes this historical analyst-note evidence from independently retrievable raw telemetry. Update checklist items only after corresponding evidence has been committed and reviewed.
+A screenshot is supporting evidence, not a substitute for the underlying event data or a complete investigation report. A case closure screenshot does not prove the detection logic is correct; a query screenshot does not prove a scheduled rule created an alert; and an alert screenshot does not prove malicious activity.
