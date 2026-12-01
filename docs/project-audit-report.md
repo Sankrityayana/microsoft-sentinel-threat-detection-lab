@@ -18,7 +18,7 @@ The strongest demonstrated outcomes are:
 - DET-01 rolling-window query returned the expected five-event cluster from actual ingested Event ID 4625 telemetry.
 - DET-02 matched controlled PowerShell Base64 decoding activity.
 - DET-03 produced repeated controlled local-group enumeration alerts, with event-level correlation documented for CASE-29, CASE-30 and CASE-31.
-- Four case records are documented: CASE-14, CASE-28, CASE-29, CASE-30, CASE-31 and CASE-32. (Six case records in total.)
+- Six case records are documented: CASE-14 and CASE-28 through CASE-32.
 
 The project is **not** a production SOC deployment, comprehensive attack simulation, complete forensic investigation, or fully screenshot-evidenced portfolio project. Several live-rule outcomes and evidence captures remain outstanding.
 
