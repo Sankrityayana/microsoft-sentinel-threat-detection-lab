@@ -5,16 +5,16 @@
 | Property | Value |
 |---|---|
 | Case reference | 14 |
-| Microsoft Sentinel incident ID | 136680 |
+| Microsoft Sentinel incident ID | Omitted from public record |
 | Detection | DET-01 — Multiple Failed Logons |
 | Severity | Medium |
-| Affected computer | `win-soc-lab-01` (recorded in the historical Sentinel analyst notes) |
+| Affected computer | `SOC-WIN-01` (public alias; historical notes retained privately) |
 | Windows Event ID | 4625 |
 | Incident status | Closed |
 | Alert status | Resolved |
 | Classification | Informational, expected activity |
 | Determination | Security testing |
-| Workspace | `law-sentinel-soc-lab-ci` |
+| Workspace | Generalised; internal identifier withheld |
 
 ## 2. Detection Context
 
@@ -26,7 +26,7 @@ The alert description states that the rule detects five or more failed Windows l
 
 ## 3. Historical Triggering Activity
 
-The historical Sentinel alert activity contains two analyst notes dated 27 October 2026. Both record seven failed Windows logon attempts (Event ID 4625) during a controlled test using a deliberately invalid test account. One note identifies the host as `win-soc-lab-01` and states that the activity was intentional lab testing.
+The historical Sentinel alert activity contains two analyst notes dated 27 October 2026. Both record seven failed Windows logon attempts (Event ID 4625) during a controlled test using a deliberately invalid test account. One note identifies the monitored lab host and states that the activity was intentional lab testing. The public report uses the alias `SOC-WIN-01`.
 
 The seven-event count is therefore recorded in the historical analyst investigation. The original seven raw event records are not currently retrievable from the Log Analytics query or the alert's Related events section.
 
@@ -34,18 +34,18 @@ The seven-event count is therefore recorded in the historical analyst investigat
 
 | Item | Finding | Verification status |
 |---|---|---|
-| Sentinel incident | Incident 136680, CASE-14 | Confirmed in Microsoft Defender |
+| Sentinel incident | CASE-14 | Confirmed in Microsoft Defender; cloud identifier withheld publicly |
 | Alert | SOC Lab - Multiple Failed Logons; Medium; generated 26 Oct 2026 at 18:35:17 | Confirmed in alert details |
 | Detection condition | Five or more failed logons for the same account and computer within five minutes | Confirmed in alert description |
 | Seven failed attempts | Recorded in two historical analyst notes on 27 Oct 2026 | Historically documented; original raw records unavailable |
-| Host | `win-soc-lab-01` | Recorded in historical analyst note |
+| Host | `SOC-WIN-01` (public alias) | Recorded in historical analyst note; raw identifier withheld |
 | Classification | Informational, expected activity | Confirmed in alert details/activity history |
 | Determination | Security testing | Confirmed in alert activity history |
 | Alert resolution | Resolved on 27 Oct 2026 at 21:15:13 | Confirmed in alert activity history |
 | Incident workflow | Closed | Confirmed in case page |
 | Related events / evidence | No related events or evidence displayed | Unavailable in current alert view |
 
-A separate Log Analytics search over the last 90 days returned two Event ID 4625 records for the generic lab account `win-soc-lab-01\\azureuser`, with EventRecordIds 46494 and 49523, dated 24 and 26 November 2026. These records are not the October CASE-14 test account's seven events and are not used as evidence for the CASE-14 threshold test.
+A separate Log Analytics search over the last 90 days returned two Event ID 4625 records for a generic lab account, with EventRecordIds 46494 and 49523, dated 24 and 26 November 2026. Host and account identifiers are generalised in this public report. These records are not the October CASE-14 test account's seven events and are not used as evidence for the CASE-14 threshold test.
 
 A targeted query for the historical test-account label returned no matching records. The broader query showed that other Event ID 4625 telemetry exists, but does not recover the original seven records.
 
