@@ -13,8 +13,10 @@
 | Event ID | 4625 |
 | MITRE ATT&CK tactic | Credential Access |
 | MITRE ATT&CK technique | T1110.001 — Password Guessing (relevant behavior) |
-| Execution frequency | 5 minutes |
-| Lookup period | 5 minutes |
+| Execution frequency | 5 minutes (existing portal configuration; recheck after query update) |
+| Query evaluation horizon | 15 minutes |
+| Detection window | Rolling 5 minutes |
+| Late-arrival allowance | 5 minutes (initial engineering allowance; not established as a measured baseline) |
 
 ## 2. Objective
 
@@ -24,14 +26,9 @@ Repeated failed logons can indicate password guessing, brute-force attempts or o
 
 ## 3. Detection Logic
 
-The rule:
+The revised query evaluates a 15-minute event-time horizon and looks for five or more Event ID 4625 records for the same computer and account within any rolling five-minute interval. It only emits windows whose final event is within the most recent ten minutes. This gives an initial five-minute allowance for late arrival while retaining a five-minute detection interval.
 
-1. Queries the `SecurityEvent` table.
-2. Restricts events to the previous five minutes.
-3. Filters for Windows Event ID 4625.
-4. Groups events by computer, account and five-minute time bin.
-5. Counts failed authentication attempts.
-6. Returns groups with five or more failures.
+The query selects one qualifying window per computer/account per execution to reduce duplicate rows within a single run. It does not by itself prevent the same activity from alerting again on later scheduled executions; rule-level suppression and incident grouping must be reviewed in the Sentinel portal.
 
 ## 4. KQL Detection Query
 
@@ -53,7 +50,7 @@ SecurityEvent
 | Alert condition | Query returns one or more results |
 | Severity | Medium |
 
-The threshold is a basic lab configuration and should be tuned according to the authentication patterns of the monitored environment.
+The threshold is a basic lab configuration and should be tuned according to the authentication patterns of the monitored environment. The five-minute late-arrival allowance is a conservative initial design choice, not a statistically established baseline: the available ingestion-delay sample contained only two events (approximately 34–35 seconds each).
 
 ## 6. Analytics Rule Configuration
 
@@ -62,7 +59,7 @@ The threshold is a basic lab configuration and should be tuned according to the 
 | Rule name | SOC Lab - Multiple Failed Logons |
 | Rule type | Scheduled |
 | Run query every | 5 minutes |
-| Lookup data from last | 5 minutes |
+| Lookup data from last | 15 minutes (must be set in the portal to match the query horizon) |
 | Alert threshold | Greater than 0 |
 | Event grouping | Group all events into a single alert |
 | Incident creation | Enabled |
@@ -115,7 +112,9 @@ This validates the basic detection workflow:
 ## 10. Limitations
 
 - The rule uses a fixed threshold.
-- It groups events by account, computer and five-minute time bin.
+- The self-join is more resource-intensive than a fixed-bin aggregation; validate query performance as telemetry volume grows.
+- The 15-minute evaluation horizon and ten-minute eligible-window cutoff provide an initial late-arrival allowance; monitor ingestion delay and tune these values.
+- One qualifying window is returned per computer/account per execution, but repeated scheduled executions may still produce repeat alerts. Review alert suppression and incident grouping in the portal.
 - It does not independently establish malicious intent.
 - Legitimate authentication errors can trigger the rule.
 - More advanced detection would correlate source addresses, account context and successful logons.
