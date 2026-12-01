@@ -24,10 +24,7 @@ The detections use Windows Security telemetry collected from the monitored Windo
 
 ## Common Configuration
 
-The three rules were configured as scheduled analytics rules with:
-
-- Execution frequency: 5 minutes
-- Lookup period: 5 minutes
+The scheduled rules use a five-minute execution frequency in the recorded configuration. DET-01 now uses a rolling five-minute query over a 15-minute evaluation horizon. Its Sentinel lookup period must be set to 15 minutes in the portal and verified after saving. The repository update does not itself change the live analytics-rule configuration.
 - Alert threshold: Greater than zero
 - Event grouping: Group all events into a single alert
 - Incident creation: Enabled
@@ -44,5 +41,7 @@ Each detection generated an alert and an associated Sentinel incident during con
 The corresponding incident investigations are documented separately in the `investigations/` directory.
 
 ## Important
+
+DET-01's fixed-bin weakness was reproduced with synthetic events and corrected in the repository query using a rolling five-minute window. The real 90-day Event ID 4625 search returned no qualifying five-event cluster. The available ingestion-delay sample contained only two events, so it is insufficient to establish a stable delay baseline. Portal configuration, query performance and repeat-alert suppression still require live verification.
 
 These detections demonstrate basic SIEM detection engineering. They are not production-ready rules and require tuning, broader testing and false-positive evaluation before deployment in an enterprise environment.
