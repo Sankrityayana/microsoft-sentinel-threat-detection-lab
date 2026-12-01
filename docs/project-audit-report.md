@@ -162,31 +162,38 @@ Public documentation should retain the generic host alias `SOC-WIN-01` and avoid
 
 ## 9. Documentation Consistency Findings
 
-The audit identified documentation drift that should be corrected:
-1. The root README's incident table and investigation count are stale: it lists only CASE-14, CASE-28 and CASE-29, while the repository now contains CASE-14 and CASE-28 through CASE-32.
-2. The root README's claim that all three controlled incidents are closed is outdated/incomplete in scope; there are six case records, and their evidence depth varies.
-3. The investigation index contains literal escaped newline sequences in table rows; these should be normal Markdown rows.
-4. DET-03's latest incident-grouping configuration should be reflected in its detection document and validation matrix after the portal save has been verified (the current user report confirms it).
-5. Entity mapping and live incident-grouping behaviour remain unverified and must not be described as completed.
-6. The screenshot register is a capture plan, not a verified complete screenshot inventory.
+The following documentation improvements have now been applied to the repository:
+1. The root README has been rewritten as an audience-first landing page with a clear project summary, architecture, technology stack, detection status, case register, limitations and reproduction path.
+2. A recruiter-friendly [Project Brief](project-brief.md) and beginner-friendly [Glossary](glossary.md) have been added.
+3. The documentation index links to the new audience guides.
+4. The validation matrix's CASE-29 through CASE-32 rows have been normalized to standard Markdown table rows.
+5. DET-03's detection document and validation matrix now record the user-confirmed five-hour, all-entities-match incident grouping configuration.
+
+The following technical and evidence gaps remain:
+- DET-03 entity mapping and actual follow-up alert-to-incident grouping behaviour remain unverified.
+- DET-02's revised repository query still needs synchronization with the live analytics rule and validation there.
+- DET-01's exact persisted lookup value and successful scheduled execution from the revised five-event test remain unverified.
+- CASE-32 remains a case-level closure record without event-level evidence in the public report.
+- CASE-31 alert-level classification/determination was not independently preserved.
+- Screenshot checklist counts must be reconciled against the actual committed tree; planned captures are not proof of completed evidence.
+- A dedicated secret scan and Git-history review have not been completed.
 
 ## 10. Priority Remediation Plan
 
-### P0 — Before claiming end-to-end completion
+### P0 — Live validation
 - Verify DET-03 entity mappings in the live rule.
 - Validate a subsequent DET-03 alert joins the matching incident under the five-hour/all-entities-match configuration.
 - Verify DET-01's persisted 15-minute lookup period and successful scheduled execution; capture alert/incident evidence from the revised five-event test if still available.
 - Synchronize the revised DET-02 KQL with the live analytics rule and validate it.
 - Obtain CASE-32 alert details and event-level evidence if still available; otherwise retain its explicit case-level-only limitation.
 
-### P1 — Before portfolio/public release
+### P1 — Public evidence assurance
 - Reconcile the screenshot checklist with the actual committed file tree.
 - Capture the remaining high-value screenshots, prioritizing architecture/ingestion, detection configurations and incident investigation evidence.
-- Correct stale README and investigation-index content.
 - Run GitHub secret scanning/push protection if available and inspect repository history for accidentally committed secrets.
 - Review screenshots and all public docs for identifying values.
 
-### P2 — Future engineering improvements
+### P2 — Engineering maturity
 - Test more PowerShell indicators and script-block formats.
 - Measure DET-01 ingestion delay over a larger sample and assess self-join query cost.
 - Tune DET-03 for legitimate administrative and Azure Guest Agent activity.
