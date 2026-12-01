@@ -136,17 +136,28 @@ Important distinctions:
 
 ## 7. Evidence and Screenshot Audit
 
-The screenshot register lists five committed screenshots and many pending captures, but the register itself says the committed filename inventory must be reconciled against the repository tree before publishing exact totals.
+The current `evidence/screenshots/` repository tree contains **22 PNG files**, and the screenshot register lists those filenames. This is a file inventory, not an approval of the images as publication-ready evidence: each image still requires visual review for readability, context, accuracy and redaction.
 
-Key gaps include:
-- Data collection and ingestion screenshots.
-- Execution evidence for the eight KQL queries.
-- Configuration screenshots for all three detections.
-- Incident detail and alert classification evidence for the cases.
-- CASE-14 raw event evidence is unavailable; historical notes must remain explicitly labelled.
-- CASE-32 alert-level and event-level evidence is incomplete.
+The current inventory includes:
+- General Sentinel analytics-rules overview.
+- CASE-14 incident activity, attack graph and Event ID 4625 query-result images.
+- CASE-28 incident activity, alert list, analytics-rule wizard, investigation and PowerShell Script Block images.
+- CASE-29 incident activity, alerts, classification/resolution, Event ID 4799 query results, investigation, overview and controlled PowerShell test images.
+- KQL execution images for KQL-01, KQL-02, KQL-04, KQL-05, KQL-06 and KQL-08.
 
-A screenshot checklist item should only be marked complete after the file is committed and reviewed. A supporting screenshot does not automatically prove every step of an investigation.
+The inventory does **not** currently include clearly named execution screenshots for KQL-03 or KQL-07, individual configuration screenshots for DET-01/02/03, or case investigation screenshots for CASE-30 and CASE-31. The analytics-rules overview image should not be treated as proof of every individual rule setting.
+
+Important evidence gaps:
+- Visual review and redaction checks for all 22 committed images.
+- Current AMA/DCR and event-ingestion screenshots.
+- DET-01 live rule configuration and successful scheduled execution from the revised five-event test.
+- DET-02 updated live query and successful rule validation.
+- DET-03 entity mappings and a subsequent alert joining an existing incident.
+- CASE-30 and CASE-31 investigation screenshots.
+- CASE-32 alert details and event-level evidence, if still available.
+- CASE-14's original seven raw events are unavailable; historical notes must remain explicitly labelled.
+
+A screenshot checklist item should only be marked visually reviewed after opening the actual image and checking its contents and redactions. A supporting screenshot does not automatically prove every step of an investigation.
 
 ## 8. Public Repository Security and Privacy Review
 
@@ -175,7 +186,7 @@ The following technical and evidence gaps remain:
 - DET-01's exact persisted lookup value and successful scheduled execution from the revised five-event test remain unverified.
 - CASE-32 remains a case-level closure record without event-level evidence in the public report.
 - CASE-31 alert-level classification/determination was not independently preserved.
-- Screenshot checklist counts must be reconciled against the actual committed tree; planned captures are not proof of completed evidence.
+- The 22-file screenshot inventory is reconciled with the current screenshot register, but visual review and redaction checks remain outstanding; planned captures are not proof of completed evidence.
 - A dedicated secret scan and Git-history review have not been completed.
 
 ## 10. Priority Remediation Plan
@@ -188,8 +199,8 @@ The following technical and evidence gaps remain:
 - Obtain CASE-32 alert details and event-level evidence if still available; otherwise retain its explicit case-level-only limitation.
 
 ### P1 — Public evidence assurance
-- Reconcile the screenshot checklist with the actual committed file tree.
-- Capture the remaining high-value screenshots, prioritizing architecture/ingestion, detection configurations and incident investigation evidence.
+- Visually review all 22 committed screenshots for readability, context and redaction.
+- Capture the remaining high-value screenshots, prioritizing AMA/DCR and ingestion, individual detection configurations, KQL-03/KQL-07 execution and CASE-30/CASE-31 investigation evidence.
 - Run GitHub secret scanning/push protection if available and inspect repository history for accidentally committed secrets.
 - Review screenshots and all public docs for identifying values.
 
