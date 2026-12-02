@@ -102,25 +102,23 @@ The threshold is a basic lab configuration and should be tuned according to the 
 
 ## 7. Controlled Testing
 
-A controlled authentication test was performed by generating repeated failed logon attempts using an intentionally incorrect password.
+Historical CASE-14 alert activity and analyst notes record seven failed logon events during the controlled test. The original seven raw events are no longer retrievable, so the event attributes below describe the historical investigation record and should not be read as a fresh raw-event export.
 
-The test generated seven failed logon events for the account:
+The historical notes associate the activity with the generalized lab endpoint and a deliberately invalid test account. Identifying account details are omitted from this public report.
 
-`SOC-WIN-01\<CONTROLLED_TEST_ACCOUNT>`
+The historical investigation recorded:
 
-The observed events included:
-
-| Field | Observed value |
+| Field | Historical record |
 |---|---|
 | Event ID | 4625 |
-| Computer | `SOC-WIN-01` |
-| Test account | `<CONTROLLED_TEST_ACCOUNT>` |
+| Computer | Generalized lab endpoint |
+| Test account | Deliberately invalid test account (identifier withheld) |
 | Failed attempts | 7 |
 | Source IP | `::1` |
 | Logon type | 3 |
 
-The analytics rule generated a Sentinel incident.
-
+The historical Sentinel alert was generated and subsequently investigated. The original seven event records are unavailable for independent re-query.
+ 
 ### Additional rolling-window validation — 1 December 2026
 
 A separate controlled test was performed after the rolling-window query was saved. Five intentionally unsuccessful network logon attempts were made against a dedicated temporary standard local test account. The authentication calls all returned Win32 error 1326 (logon failure). Sentinel ingested five corresponding Event ID 4625 records.
