@@ -33,18 +33,33 @@ Identify repeated failed Windows logon attempts against the same account and com
 ### KQL
 
 ```kusto
-SecurityEvent
-| where TimeGenerated > ago(5m)
-| where EventID == 4625
-| summarize FailedAttempts = count()
-    by Computer, TargetAccount = Account, bin(TimeGenerated, 5m)
+let DetectionWindow = 5m;
+let EvaluationHorizon = 15m;
+let LatestEligibleWindowEnd = 10m;
+let Events =
+    SecurityEvent
+    | where TimeGenerated >= ago(EvaluationHorizon)
+    | where EventID == 4625
+    | project TimeGenerated, Computer, TargetAccount = Account, EventRecordId;
+Events
+| project WindowStart = TimeGenerated, Computer, TargetAccount
+| join kind=inner (
+    Events
+    | project EventTime = TimeGenerated, Computer, TargetAccount, EventRecordId
+) on Computer, TargetAccount
+| where EventTime >= WindowStart and EventTime < WindowStart + DetectionWindow
+| summarize FailedAttempts = count(), WindowEnd = max(EventTime), EventRecordIds = make_set(EventRecordId, 20)
+    by WindowStart, Computer, TargetAccount
 | where FailedAttempts >= 5
+| where WindowEnd >= ago(LatestEligibleWindowEnd)
+| summarize arg_min(WindowStart, *) by Computer, TargetAccount
+| project Computer, TargetAccount, FailedAttempts, WindowStart, WindowEnd, EventRecordIds
 ```
 
 ### Scheduled rule configuration
 
 - Run frequency: Every 5 minutes
-- Lookup period: 5 minutes
+- Lookup period: 15 minutes (user-reported save on 2026-12-01; exact persisted value still requires portal confirmation)
 - Alert threshold: Greater than 0
 - Event grouping: Group all events into a single alert
 - Incident creation: Enabled
@@ -55,7 +70,7 @@ Multiple failed authentication attempts were generated using an invalid password
 
 The resulting events were inspected in Sentinel.
 
-The test generated seven failed logon events for the controlled test account.
+The historical CASE-14 record documents seven failed logons in analyst notes; the original raw events are no longer retrievable. A separate 1 December 2026 test generated five Event ID 4625 records within 8.042 seconds. The revised rolling-window query returned one qualifying result containing all five EventRecordIds. This confirms query logic against ingested telemetry; scheduled-rule alert generation from that newer test remains unverified.
 
 ## 3. Detection 02 — Suspicious PowerShell Activity
 
@@ -87,20 +102,21 @@ SecurityEvent
 | where TimeGenerated > ago(5m)
 | where EventID == 4104
 | extend ScriptBlockText = extract(
-    '<Data Name="ScriptBlockText">([^<]*)</Data>',
+    @"(?s)<Data Name=""ScriptBlockText"">(.*?)</Data>",
     1,
     EventData
 )
 | where isnotempty(ScriptBlockText)
-| extend MatchedIndicator = case(
-    ScriptBlockText contains "DownloadString", "DownloadString",
-    ScriptBlockText contains "EncodedCommand", "EncodedCommand",
-    ScriptBlockText contains "FromBase64String", "FromBase64String",
-    ScriptBlockText contains "Net.WebClient", "Net.WebClient",
-    ScriptBlockText contains "Start-BitsTransfer", "Start-BitsTransfer",
-    "No match"
+| extend IndicatorMatches = pack_array(
+    iff(ScriptBlockText contains "DownloadString", "DownloadString", ""),
+    iff(ScriptBlockText contains "EncodedCommand", "EncodedCommand", ""),
+    iff(ScriptBlockText contains "FromBase64String", "FromBase64String", ""),
+    iff(ScriptBlockText contains "Net.WebClient", "Net.WebClient", ""),
+    iff(ScriptBlockText contains "Start-BitsTransfer", "Start-BitsTransfer", "")
 )
-| where MatchedIndicator != "No match"
+| mv-expand MatchedIndicator = IndicatorMatches
+| extend MatchedIndicator = tostring(MatchedIndicator)
+| where isnotempty(MatchedIndicator)
 | project TimeGenerated, Computer, EventRecordId, MatchedIndicator, ScriptBlockText
 ```
 
@@ -120,9 +136,7 @@ The decoded output was:
 
 `Hello`
 
-The corresponding Event ID 4104 record was confirmed in Log Analytics, and the detection generated an incident.
-
-The activity was classified as expected security testing.
+The corresponding Event ID 4104 record was confirmed in Log Analytics and matched the FromBase64String indicator. A later 30-day validation query returned two controlled records (EventRecordIds 1649 and 1654). The revised repository query now supports multiline script-block extraction and reports multiple indicator matches per event. Synchronization of this revised query to the live Sentinel rule and rule-level validation remain pending. CASE-28 is Closed; its alert-level classification and determination were recorded separately from the case-level summary.
 
 ## 4. Detection 03 — Suspicious Local Group Enumeration
 
@@ -184,19 +198,17 @@ Get-LocalGroupMember -Group "Administrators" |
     Select-Object Name, ObjectClass, PrincipalSource
 ```
 
-The command returned the local `lab-user` account.
+The controlled test output showed a local lab-user member; the identifying account name is generalized in public documentation.
 
-Two corresponding Event ID 4799 records were confirmed with PowerShell as the caller process and Administrators as the target group.
-
-The activity was classified as expected security testing.
+Two corresponding Event ID 4799 records were confirmed with PowerShell as the caller process and Administrators as the target group. CASE-29, CASE-30 and CASE-31 each document two 4799 records correlated with matching Event ID 4104 script-block content. CASE-32 is documented as a closed case without preserved event-level evidence. The rule's entity mappings and actual five-hour related-alert grouping behaviour remain unverified.
 
 ## 5. Detection Validation Summary
 
-| Detection | Controlled activity | Result |
+| Detection | Controlled activity | Evidence-backed result |
 |---|---|---|
-| DET-01 | Repeated invalid-password attempts | Alert and incident generated |
-| DET-02 | Benign Base64 decoding script | Alert and incident generated |
-| DET-03 | PowerShell local group enumeration | Alert and incident generated |
+| DET-01 | Repeated invalid-password attempts | Historical CASE-14 alert generated and was resolved. The revised query separately returned the expected five-event cluster from 1 December telemetry; scheduled alert generation from that newer test remains unverified. |
+| DET-02 | Benign Base64 decoding script | Event ID 4104 matched FromBase64String and CASE-28 was generated and closed. Revised repository query still requires synchronization and validation in the live rule. |
+| DET-03 | PowerShell local group enumeration | CASE-29, CASE-30 and CASE-31 have event-level 4104/4799 correlation; CASE-32 has case-level closure evidence only. Entity mappings and incident grouping behaviour remain unverified. |
 
 ## 6. Detection Engineering Considerations
 
@@ -214,7 +226,7 @@ For example:
 
 - The PowerShell detection uses a limited set of string indicators.
 - The group enumeration rule focuses on selected groups and PowerShell processes.
-- The failed-logon rule aggregates by account, computer and five-minute time bin.
+- DET-01 now uses event-anchored rolling five-minute windows over a 15-minute evaluation horizon; the self-join is more resource-intensive than a fixed-bin aggregation and requires performance testing.
 - The rules require tuning before use in a production environment.
 
 ## 7. Future Improvements
@@ -222,6 +234,6 @@ For example:
 - Add allowlists for known administrative activity.
 - Improve account and source IP correlation.
 - Enrich detections with threat intelligence.
-- Add entity mapping and alert enrichment.
+- Verify entity mapping and validate related-alert grouping with a subsequent matching alert.
 - Evaluate detection coverage against additional ATT&CK techniques.
 - Test detection behavior against a broader range of benign and malicious simulations.
