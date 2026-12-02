@@ -150,15 +150,11 @@ The revised rolling-window KQL returned one qualifying row for the test account 
 | Determination | Security testing |
 | Final status | Resolved |
 
-The underlying Windows Security events were examined and correlated with the controlled invalid-password test.
-
-The activity was identified as intentional testing rather than unauthorized authentication.
+The historical alert activity and analyst notes associate the seven failed logons with the controlled invalid-password test. The original raw events are no longer retrievable, so this historical case is not independent raw-telemetry validation. The separate 1 December five-event test provides the current event-level query validation described above.
 
 ## 9. Investigation Conclusion
 
-The detection successfully identified repeated failed authentication attempts exceeding the configured threshold.
-
-The generated incident was investigated and classified as expected security testing activity.
+The historical Sentinel alert demonstrates that the earlier scheduled rule generated an incident for the recorded failed-logon test. The later 1 December test independently validates the revised rolling-window KQL against five ingested Event ID 4625 records. These are distinct validation records: the newer test has not yet been confirmed to generate a scheduled-rule alert.
 
 This validates the basic detection workflow:
 
