@@ -21,11 +21,7 @@ This directory organizes supporting evidence for the Microsoft Sentinel Threat D
 
 The current `screenshots/` directory contains **22 PNG files**. The exact filenames and their evidence descriptions are maintained in the [Screenshot Evidence Register](screenshots/README.md).
 
-A committed file is not automatically approved evidence. All 22 images still require visual review for:
-- Readability and sufficient technical context.
-- Correct association with the documented case, query or configuration.
-- Redaction of personal information, account names, host identifiers, subscription/workspace/resource IDs and other sensitive values.
-- Preservation of original event IDs, timestamps, query results, counts and outcomes.
+The user confirms that the 22 committed images are sanitized/generalized for public sharing. Selected images were visually reviewed during this audit. Several high-resolution files could not be independently previewed through the current review connection, so their technical readability and claim-to-image alignment remain to be checked when the evidence review is resumed. The review must preserve original event IDs, timestamps, query results, counts and outcomes.
 
 ## Priority evidence still to capture
 
