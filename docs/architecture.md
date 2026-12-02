@@ -1,96 +1,88 @@
-# System Architecture
+# Lab Architecture & Telemetry Flow
 
-## 1. Overview
+## Purpose
 
-The Microsoft Sentinel Threat Detection and Incident Investigation Lab is a cloud-based security monitoring environment built on Microsoft Azure.
+The environment provides a controlled endpoint telemetry source for Microsoft Sentinel threat hunting, scheduled detection and incident investigation exercises.
 
-The lab collects Windows security telemetry from a Windows Server virtual machine, forwards the events to an Azure Log Analytics workspace through Azure Monitor Agent (AMA), and uses Microsoft Sentinel for threat hunting, scheduled detection and incident investigation.
+## Components
 
-## 2. Architecture Components
-
-| Component | Purpose |
+| Component | Role |
 |---|---|
-| Microsoft Azure | Cloud infrastructure hosting the lab |
-| Windows Server 2022 VM | Source of Windows security telemetry |
-| Azure Monitor Agent (AMA) | Collects and forwards configured event logs |
-| Data Collection Rule (DCR) | Defines which Windows events are collected |
-| Log Analytics Workspace | Central repository for collected security events |
-| Microsoft Sentinel | SIEM platform for threat detection and investigation |
-| Kusto Query Language (KQL) | Used for threat hunting and detection logic |
+| Azure | Hosts the lab infrastructure |
+| Windows Server 2022 VM | Generates endpoint and security telemetry |
+| Windows Security Event Log | Records authentication, process and security events |
+| PowerShell Operational log | Supplies Script Block Logging, including Event ID 4104 |
+| Azure Monitor Agent (AMA) | Collects configured event channels |
+| Data Collection Rule (DCR) | Defines collection configuration and destination |
+| Log Analytics workspace | Stores the collected records for query |
+| Microsoft Sentinel | Provides analytics rules, alerts, incidents and investigation |
+| KQL | Supports hunting, extraction, aggregation and correlation |
 
-## 3. Implemented Telemetry and Detection Flow
+## Logical data path
 
 ```mermaid
 flowchart TD
-    VM["Windows Server 2022 lab VM"]
-    SEC["Windows Security event log"]
-    PS["PowerShell Operational log<br/>Event ID 4104"]
-    AMA["Azure Monitor Agent"]
-    DCR["Data Collection Rule"]
-    LAW["Log Analytics workspace<br/>SecurityEvent table"]
-    SENT["Microsoft Sentinel"]
-    HUNT["KQL threat hunting"]
-    RULES["Scheduled analytics rules"]
-    ALERT["Alerts and incidents"]
-    CASE["Analyst investigation"]
+  VM["Windows Server 2022 lab endpoint"]
+  SEC["Windows Security events"]
+  PS["PowerShell Operational events (4104)"]
+  AMA["Azure Monitor Agent"]
+  DCR["Data Collection Rule"]
+  LAW["Log Analytics workspace / SecurityEvent"]
+  SENT["Microsoft Sentinel"]
+  HUNT["KQL hunting"]
+  DET["Scheduled analytics rules"]
+  ALERT["Alerts and incidents"]
+  SOC["Triage, investigation, disposition"]
 
-    VM --> SEC
-    VM --> PS
-    SEC --> AMA
-    PS --> AMA
-    DCR -. "defines collection and destination" .-> AMA
-    AMA --> LAW
-    LAW --> SENT
-    SENT --> HUNT
-    SENT --> RULES
-    RULES --> ALERT
-    ALERT --> CASE
+  VM --> SEC
+  VM --> PS
+  SEC --> AMA
+  PS --> AMA
+  DCR -. "configures collection and destination" .-> AMA
+  AMA --> LAW
+  LAW --> SENT
+  SENT --> HUNT
+  SENT --> DET
+  DET --> ALERT
+  ALERT --> SOC
 ```
 
-The diagram represents the implemented data path and the documented analytics workflow. It is a logical view, not a network topology diagram.
+This is a logical telemetry and workflow diagram, not a detailed network topology. The DCR configures collection; it is not a separate forwarding hop.
 
-## 4. Telemetry Flow
+## Event sources and investigation focus
 
-1. Windows Server generates Security and PowerShell Operational events.
-2. Azure Monitor Agent collects configured events.
-3. The associated DCR defines the collection configuration and destination.
-4. AMA forwards configured telemetry to the Log Analytics workspace.
-5. Microsoft Sentinel uses the workspace data for analytics, threat hunting and investigation.
-6. Scheduled analytics rules identify matching activity and generate alerts and incidents.
-7. The analyst investigates underlying events and records findings.
+| Windows Event ID | Activity | Used in |
+|---:|---|---|
+| 4624 | Successful logon | KQL-06 and correlation |
+| 4625 | Failed logon | DET-01, KQL-02, CASE-14 |
+| 4688 | Process creation | KQL-01 |
+| 4104 | PowerShell script-block logging | DET-02, KQL-03, CASE-28/29/30/31 |
+| 4673 | Sensitive privilege use | KQL-07 |
+| 4798 | Local group membership enumeration | KQL-04 |
+| 4799 | Security-enabled local group enumeration | DET-03, KQL-04/05 |
+| 4702 | Scheduled-task update | KQL-08 |
 
-## 5. Data Collection
+Events are queried in the `SecurityEvent` table in the documented lab configuration. Actual field population varies by event type and collection configuration.
 
-The DCR collects configured Windows Security events and PowerShell Script Block Logging events.
+## SOC processing flow
 
-The PowerShell Operational channel is configured for Event ID 4104.
+1. Validate the source event exists on the endpoint.
+2. Confirm the event is ingested into Log Analytics.
+3. Run a focused KQL query and inspect the raw record.
+4. Compare the query logic with the scheduled analytics rule.
+5. Confirm whether the rule executed and whether it generated an alert.
+6. Confirm whether an incident was created or an alert was grouped into an existing incident.
+7. Investigate related telemetry and document the analyst disposition.
 
-Collected records used in the lab are available in the `SecurityEvent` table.
+A successful KQL query does not, by itself, prove scheduled-rule execution. An alert does not, by itself, prove an incident was created. These validation stages are tracked separately.
 
-**Important distinction:** The Windows Security event IDs documented in the KQL library are events examined during the lab. They should not be interpreted as individually configured DCR filters unless the collection configuration explicitly shows that.
+## Environment boundaries
 
-## 6. Detection and Investigation
+- One Windows Server 2022 lab endpoint.
+- Azure-hosted collection and analysis components.
+- Windows Security and PowerShell telemetry.
+- No claim of multi-endpoint enterprise coverage.
+- No automated containment or SOAR response.
+- Resource names and identifying values are intentionally generalized in public documentation.
 
-Three scheduled analytics detections were implemented:
-
-- Multiple Failed Logons — Event ID 4625
-- Suspicious PowerShell Activity — Event ID 4104
-- Suspicious Local Group Enumeration — Event ID 4799
-
-Eight KQL hunting queries were executed to examine process execution, authentication, PowerShell activity, account and group enumeration, privileged service activity and scheduled task modifications.
-
-## 7. Security Considerations
-
-- The lab VM was deployed without a public IP address.
-- No inbound ports were exposed to the internet.
-- System-assigned managed identity was enabled.
-- Public documentation uses generalized Azure resource names.
-- Credentials, subscription identifiers and sensitive workspace details must not be published.
-
-## 8. Scope
-
-This architecture describes a single-VM hands-on lab. It is not a production enterprise SOC deployment and does not represent a multi-endpoint security architecture.
-
----
-
-**Project:** Microsoft Sentinel Threat Detection and Incident Investigation Lab
+See [data collection and ingestion](data-collection-and-ingestion.md), [detection engineering](detection-engineering.md) and [validation matrix](validation-matrix.md).
