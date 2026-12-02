@@ -35,7 +35,7 @@ Before public release, enable GitHub secret scanning/push protection if availabl
 ## Outstanding Work (Excluding Screenshots)
 
 1. **Security history assurance:** The targeted current-content search is not a full secret scan and did not inspect Git history. Use GitHub secret scanning/push protection where available and rotate any real credential that may have been committed.
-2. **Evidence capture:** The screenshot index records 22 committed PNG files. Their visual review and redaction checks remain pending, and additional high-value captures are still needed for individual detection configurations, KQL-03/KQL-07, AMA/DCR ingestion and CASE-30/CASE-31.
+2. **Evidence capture:** The screenshot index records 22 committed PNG files. The user confirms that the committed images are sanitized/generalized. Technical visual review is partial; several high-resolution images could not be independently previewed through the current review connection. Additional high-value captures are still needed for individual detection configurations, KQL-03/KQL-07, AMA/DCR ingestion and CASE-30/CASE-31.
 
 ## Evidence Excluded by Request
 
@@ -55,6 +55,6 @@ The screenshot inventory was reviewed after the CASE-28 alert-list and PowerShel
 
 **Live Azure verification:** Performed on 2026-11-26: AMA health/version, DCR source/XPath/destination, VM association count, all three enabled analytics rules and fresh SecurityEvent ingestion were checked in the portal.
 
-**Screenshot evidence:** Approved genericised screenshots are accepted when they preserve technical meaning. The screenshot register now lists 22 committed PNG files; visual review and redaction checks remain outstanding.
+**Screenshot evidence:** Approved genericised screenshots are accepted when they preserve technical meaning. The screenshot register now lists 22 committed PNG files; technical visual review is partial; sanitation is user-confirmed.
 
 The project can be presented as a documented, controlled single-host Sentinel lab with live configuration and ingestion checks performed on 2026-11-26. It should not be described as production-ready, fully screenshot-evidenced, or subject to a complete forensic/secret audit.
