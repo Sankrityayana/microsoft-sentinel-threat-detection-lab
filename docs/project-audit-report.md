@@ -1,7 +1,7 @@
 # Project Audit and Technical Report
 
 **Project:** Microsoft Sentinel Threat Detection & Incident Investigation Lab  
-**Audit date:** 1 December 2026  
+**Audit date:** 2 December 2026  
 **Repository branch reviewed:** `main`  
 **Review type:** Documentation, detection logic, validation evidence, incident records, public-content hygiene and project-readiness audit
 
@@ -136,7 +136,7 @@ Important distinctions:
 
 ## 7. Evidence and Screenshot Audit
 
-The current `evidence/screenshots/` repository tree contains **22 PNG files**, and the screenshot register lists those filenames. This is a file inventory, not an approval of the images as publication-ready evidence: each image still requires visual review for readability, context, accuracy and redaction.
+The current `evidence/screenshots/` repository tree contains **22 PNG files**, and the screenshot register lists those filenames. The user confirms that the committed images are sanitized/generalized for public sharing. Selected images were visually reviewed during this audit. Several high-resolution files could not be independently previewed through the current review connection, so technical readability and claim-to-image alignment for those files remain to be checked when evidence review resumes.
 
 The current inventory includes:
 - General Sentinel analytics-rules overview.
@@ -148,7 +148,7 @@ The current inventory includes:
 The inventory does **not** currently include clearly named execution screenshots for KQL-03 or KQL-07, individual configuration screenshots for DET-01/02/03, or case investigation screenshots for CASE-30 and CASE-31. The analytics-rules overview image should not be treated as proof of every individual rule setting.
 
 Important evidence gaps:
-- Visual review and redaction checks for all 22 committed images.
+- Complete technical visual review of all 22 committed images; the user confirms the public copies are sanitized/generalized, but several high-resolution files could not be independently previewed through the current review connection.
 - Current AMA/DCR and event-ingestion screenshots.
 - DET-01 live rule configuration and successful scheduled execution from the revised five-event test.
 - DET-02 updated live query and successful rule validation.
@@ -157,7 +157,7 @@ Important evidence gaps:
 - CASE-32 alert details and event-level evidence, if still available.
 - CASE-14's original seven raw events are unavailable; historical notes must remain explicitly labelled.
 
-A screenshot checklist item should only be marked visually reviewed after opening the actual image and checking its contents and redactions. A supporting screenshot does not automatically prove every step of an investigation.
+A screenshot checklist item should only be marked technically reviewed after opening the actual image and checking its contents. The user's sanitation confirmation is recorded separately from this technical review. A supporting screenshot does not automatically prove every step of an investigation.
 
 ## 8. Public Repository Security and Privacy Review
 
@@ -186,7 +186,7 @@ The following technical and evidence gaps remain:
 - DET-01's exact persisted lookup value and successful scheduled execution from the revised five-event test remain unverified.
 - CASE-32 remains a case-level closure record without event-level evidence in the public report.
 - CASE-31 alert-level classification/determination was not independently preserved.
-- The 22-file screenshot inventory is reconciled with the current screenshot register, but visual review and redaction checks remain outstanding; planned captures are not proof of completed evidence.
+- The 22-file screenshot inventory is reconciled with the current screenshot register. The user confirms the committed images are sanitized/generalized; technical visual review is partial because several high-resolution files could not be previewed through the current review connection. Planned captures are not proof of completed evidence.
 - A dedicated secret scan and Git-history review have not been completed.
 
 ## 10. Priority Remediation Plan
@@ -199,7 +199,7 @@ The following technical and evidence gaps remain:
 - Obtain CASE-32 alert details and event-level evidence if still available; otherwise retain its explicit case-level-only limitation.
 
 ### P1 — Public evidence assurance
-- Visually review all 22 committed screenshots for readability, context and redaction.
+- Complete technical review of the remaining high-resolution screenshots for readability, context and claim-to-image alignment; sanitation is user-confirmed.
 - Capture the remaining high-value screenshots, prioritizing AMA/DCR and ingestion, individual detection configurations, KQL-03/KQL-07 execution and CASE-30/CASE-31 investigation evidence.
 - Run GitHub secret scanning/push protection if available and inspect repository history for accidentally committed secrets.
 - Review screenshots and all public docs for identifying values.
