@@ -142,7 +142,7 @@ The lab VM was documented as having no directly assigned public IP and no custom
 - DET-02's revised repository query has not yet been synchronized to the live rule.
 - DET-03's entity mapping and incident grouping behaviour remain to be tested.
 - CASE-14's original raw event records are unavailable; CASE-32 lacks event-level evidence in the report.
-- The repository contains an index of 22 screenshot files; visual review and confirmation of redaction are still pending. A full repository-history secret scan has also not been completed.
+- The repository contains 22 screenshot files. The user confirms that the committed images are sanitized/generalized; visual review has been completed for selected renderable screenshots, while several high-resolution images could not be independently previewed through the current review connection. A full repository-history secret scan has not been completed.
 - No automated containment, remediation or SOAR workflow is implemented.
 - No production false-positive rate, detection efficacy benchmark or service-level objective has been measured.
 
