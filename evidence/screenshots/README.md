@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This register lists screenshot files currently present in this directory and identifies important evidence still to capture. A filename proves that a file is committed; it does not prove that the screenshot is readable, correctly redacted or sufficient to support every claim. Visual review is still required before treating an item as approved evidence.
+This register lists screenshot files currently present in this directory and identifies important evidence still to capture. A filename proves that a file is committed; it does not prove that the screenshot is readable or sufficient to support every claim. The user confirms that the committed screenshots are sanitized/generalized for public sharing. Selected images were visually reviewed; several high-resolution images could not be independently previewed through the current review connection.
 
 ## Current repository inventory
 
