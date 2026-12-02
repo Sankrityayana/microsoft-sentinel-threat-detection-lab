@@ -12,14 +12,14 @@ The latest repository tree contains **22 PNG files** in this directory. They are
 
 | File | What its name indicates | Review status |
 |---|---|---|
-| [analytics-rules-overview.png](analytics-rules-overview.png) | Analytics rules overview | File committed; visual review required |
+| [analytics-rules-overview.png](analytics-rules-overview.png) | Analytics rules overview | Visually reviewed; shows three enabled rules in a historical 24 November capture, not proof of current individual settings |
 
 ### CASE-14 — Multiple Failed Logons
 
 | File | What its name indicates | Review status |
 |---|---|---|
-| [case-14-activities.png](case-14-activities.png) | Incident activity view | File committed; visual review required |
-| [case-14-attack-graph.png](case-14-attack-graph.png) | Incident attack graph | File committed; visual review required |
+| [case-14-activities.png](case-14-activities.png) | Incident activity view | Visually reviewed; supports case activity history |
+| [case-14-attack-graph.png](case-14-attack-graph.png) | Incident attack graph | Visually reviewed; shows no entities to display, so it does not support entity-correlation claims |
 | [case-14-event-4625-results.png](case-14-event-4625-results.png) | Event ID 4625 query results | File committed; visual review required |
 
 **Evidence caveat:** The original seven raw events associated with the historical CASE-14 test are no longer retrievable in the current Log Analytics/Related events view. The historical seven-event claim is supported by analyst notes; do not imply that the current screenshot inventory restores those original raw records.
@@ -29,10 +29,10 @@ The latest repository tree contains **22 PNG files** in this directory. They are
 | File | What its name indicates | Review status |
 |---|---|---|
 | [case-28-activities.png](case-28-activities.png) | Incident activity view | File committed; visual review required |
-| [case-28-alert-list.png](case-28-alert-list.png) | Alert list | File committed; visual review required |
-| [case-28-analytics-rule-wizard.png](case-28-analytics-rule-wizard.png) | Analytics rule wizard | File committed; visual review required |
-| [case-28-investigation.png](case-28-investigation.png) | Incident investigation view | File committed; visual review required |
-| [case-28-powershell-scriptblock.png](case-28-powershell-scriptblock.png) | PowerShell Script Block test evidence | File committed; visual review required |
+| [case-28-alert-list.png](case-28-alert-list.png) | Alert list | Visually reviewed; shows one medium-severity alert marked Resolved in a Closed case |
+| [case-28-analytics-rule-wizard.png](case-28-analytics-rule-wizard.png) | Analytics rule wizard | Visually reviewed; historical rule-edit view, not proof of the latest saved live query |
+| [case-28-investigation.png](case-28-investigation.png) | Incident investigation view | Visually reviewed; supports controlled PowerShell test alert context and resolution |
+| [case-28-powershell-scriptblock.png](case-28-powershell-scriptblock.png) | PowerShell Script Block test evidence | Visually reviewed; shows four matching Event ID 4104 results and controlled test marker |
 
 The script-block screenshot is described in earlier evidence notes as containing the controlled marker and Event ID 4104 records. It supports test activity, but does not independently prove every alert-to-event correlation step.
 
@@ -41,7 +41,7 @@ The script-block screenshot is described in earlier evidence notes as containing
 | File | What its name indicates | Review status |
 |---|---|---|
 | [case-29-activities.png](case-29-activities.png) | Incident activity view | File committed; visual review required |
-| [case-29-alerts.png](case-29-alerts.png) | Alert view | File committed; visual review required |
+| [case-29-alerts.png](case-29-alerts.png) | Alert view | Visually reviewed; supports the CASE-29 alert record |
 | [case-29-classification-resolution.png](case-29-classification-resolution.png) | Classification and resolution view | File committed; visual review required |
 | [case-29-event-4799-results.png](case-29-event-4799-results.png) | Event ID 4799 query results | File committed; visual review required |
 | [case-29-investigation.png](case-29-investigation.png) | Incident investigation view | File committed; visual review required |
